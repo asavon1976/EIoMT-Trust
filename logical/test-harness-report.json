@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "total_assertions": 130,
+  "passed": 130,
+  "failed": 0,
+  "suites": [
+    {
+      "name": "TrustOracle",
+      "passed": 13,
+      "failed": 0,
+      "failures": [],
+      "total": 13
+    },
+    {
+      "name": "RiskOracle",
+      "passed": 13,
+      "failed": 0,
+      "failures": [],
+      "total": 13
+    },
+    {
+      "name": "AuthorizationOracle",
+      "passed": 35,
+      "failed": 0,
+      "failures": [],
+      "total": 35
+    },
+    {
+      "name": "IntegratedScenarioTrace",
+      "passed": 67,
+      "failed": 0,
+      "failures": [],
+      "total": 67
+    },
+    {
+      "name": "RDF_SHACL",
+      "passed": 2,
+      "failed": 0,
+      "failures": [],
+      "total": 2
+    }
+  ]
+}

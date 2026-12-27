@@ -1,0 +1,103 @@
+@prefix eitc: <https://example.org/eiomt-trust/core#> .
+@prefix eite: <https://example.org/eiomt-trust/experimental#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+eite:SecureSessionEvidenceShape a sh:NodeShape ;
+    sh:targetClass eitc:SecureSessionEvidence ;
+    sh:property [ sh:path eitc:aboutEntity ; sh:minCount 1 ; sh:maxCount 1 ; sh:class eitc:SecurityEntity ] ;
+    sh:property [ sh:path eitc:authenticationSuccessful ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path eitc:sessionEstablished ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path eitc:generatedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path eitc:validUntil ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] .
+
+eite:InteractionRequestShape a sh:NodeShape ;
+    sh:targetClass eitc:InteractionRequest ;
+    sh:property [ sh:path eitc:requestingEntity ; sh:minCount 1 ; sh:maxCount 1 ; sh:class eitc:SecurityEntity ] ;
+    sh:property [ sh:path eitc:targetEntity ; sh:minCount 1 ; sh:maxCount 1 ; sh:class eitc:SecurityEntity ] ;
+    sh:property [ sh:path eitc:requestedAction ; sh:minCount 1 ; sh:maxCount 1 ; sh:class eitc:Action ] ;
+    sh:property [ sh:path eitc:requestedResource ; sh:maxCount 1 ; sh:class eitc:Resource ] ;
+    sh:property [ sh:path eitc:underContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class eitc:ContextSnapshot ] ;
+    sh:property [ sh:path eitc:requestTime ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] .
+
+eite:M1EvidenceShape a sh:NodeShape ;
+    sh:targetClass eite:InteractionEvidence, eite:DeviceSecurityEvidence, eite:AnomalyEvidence ;
+    sh:property [ sh:path eitc:aboutEntity ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path eite:evidenceSource ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path eite:hasPolarity ; sh:minCount 1 ; sh:maxCount 1 ; sh:class eite:EvidencePolarity ] ;
+    sh:property [ sh:path eite:criticalEvidence ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path eitc:generatedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path eitc:evidenceScore ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:maxInclusive 1 ] .
+
+eite:ContextSnapshotShape a sh:NodeShape ;
+    sh:targetClass eitc:ContextSnapshot ;
+    sh:property [ sh:path eitc:capturedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] .
+
+eite:NetworkContextShape a sh:NodeShape ; sh:targetClass eite:NetworkContext ;
+    sh:property [ sh:path eite:networkSecurityCode ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ("TRUSTED_NETWORK" "UNTRUSTED_NETWORK") ] .
+eite:CommunicationContextShape a sh:NodeShape ; sh:targetClass eite:CommunicationContext ;
+    sh:property [ sh:path eite:communicationScopeCode ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ("SAME_EDGE_DOMAIN" "CROSS_EDGE_DOMAIN") ] .
+eite:ClinicalContextShape a sh:NodeShape ; sh:targetClass eite:ClinicalContext ;
+    sh:property [ sh:path eite:clinicalSituationCode ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ("NORMAL" "EMERGENCY") ] .
+
+eite:TrustAssessmentShape a sh:NodeShape ; sh:targetClass eitc:TrustAssessment ;
+    sh:property [ sh:path eitc:evaluatesRequest ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path eitc:hasTrustLevel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class eitc:TrustLevel ] ;
+    sh:property [ sh:path eitc:generatedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path eitc:validUntil ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path eitc:previousAssessment ; sh:maxCount 1 ] ;
+    sh:property [ sh:path eitc:hasTrustScore ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:maxInclusive 1 ] .
+
+eite:TrustReevaluationShape a sh:NodeShape ; sh:targetClass eite:TrustReevaluation ;
+    sh:property [ sh:path eitc:previousAssessment ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path eite:newAssessment ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path eite:triggeredBy ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path eite:hasTrustChangeType ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path eitc:generatedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] .
+
+eite:RiskAssessmentShape a sh:NodeShape ; sh:targetClass eitc:RiskAssessment ;
+    sh:property [ sh:path eitc:evaluatesRequest ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path eitc:hasRiskLevel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class eitc:RiskLevel ] ;
+    sh:property [ sh:path eitc:generatedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path eitc:validUntil ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path eitc:hasRiskScore ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:maxInclusive 1 ] .
+
+eite:SecurityPolicyShape a sh:NodeShape ; sh:targetClass eitc:SecurityPolicy ;
+    sh:property [ sh:path eitc:requiresSecureSession ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path eitc:priority ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] .
+
+eite:AuthorizationDecisionShape a sh:NodeShape ; sh:targetClass eitc:AuthorizationDecision ;
+    sh:property [ sh:path eitc:respondsTo ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path eitc:hasDecisionType ; sh:minCount 1 ; sh:maxCount 1 ; sh:class eitc:DecisionType ] ;
+    sh:property [ sh:path eitc:basedOnTrustAssessment ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path eitc:basedOnRiskAssessment ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path eitc:appliesPolicy ; sh:minCount 1 ] ;
+    sh:property [ sh:path eitc:generatedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:xone (
+      [ sh:property [ sh:path eitc:hasDecisionType ; sh:hasValue eitc:permit ] ;
+        sh:property [ sh:path eite:hasConstraint ; sh:maxCount 0 ] ]
+      [ sh:property [ sh:path eitc:hasDecisionType ; sh:hasValue eitc:deny ] ;
+        sh:property [ sh:path eite:hasConstraint ; sh:maxCount 0 ] ;
+        sh:property [ sh:path eite:hasObligation ; sh:maxCount 0 ] ]
+      [ sh:property [ sh:path eitc:hasDecisionType ; sh:hasValue eitc:permitWithRestrictions ] ;
+        sh:property [ sh:path eite:hasConstraint ; sh:minCount 1 ] ]
+      [ sh:property [ sh:path eitc:hasDecisionType ; sh:hasValue eitc:requireAdditionalVerification ] ;
+        sh:property [ sh:path eite:hasConstraint ; sh:maxCount 0 ] ;
+        sh:property [ sh:path eite:hasObligation ; sh:minCount 1 ; sh:class eite:VerificationRequirement ] ]
+    ) .
+
+eite:AuthorizationConstraintShape a sh:NodeShape ; sh:targetClass eite:AuthorizationConstraint ;
+    sh:property [ sh:path eite:hasConstraintType ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in (eite:readOnly eite:noForward) ] .
+
+eite:VerificationRequirementShape a sh:NodeShape ; sh:targetClass eite:VerificationRequirement ;
+    sh:property [ sh:path eite:hasObligationType ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue eite:additionalVerification ] ;
+    sh:property [ sh:path eite:mustBeSatisfiedBeforeExecution ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue true ] ;
+    sh:property [ sh:path eite:verificationRequirementCode ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "STRONGER_AUTHENTICATION" ] .
+
+eite:MedicalInformationShape a sh:NodeShape ; sh:targetClass eite:MedicalInformation ;
+    sh:property [ sh:path eite:hasSensitivityLevel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class eite:ResourceSensitivityLevel ] .
+

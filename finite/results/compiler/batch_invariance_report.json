@@ -1,0 +1,1124 @@
+{
+  "artifact": "compiled/policy",
+  "artifact_manifest": "compiled/policy/policy_manifest.json",
+  "criterion": "batched OWL == isolated OWL == compiled",
+  "label": "BATCH-INVARIANCE",
+  "ontology": "ontology/eiomt-trust.owl",
+  "ontology_sha256": "38be902b2ad7250f339acc4e08418d1b29cd2a4a62534bea35152387b0e1483b",
+  "result": "PASS",
+  "results": [
+    {
+      "batched_owl_decision": "UNDETERMINED",
+      "compiled_decision": "UNDETERMINED",
+      "complete": false,
+      "equivalent": true,
+      "isolated_batch_timings_ms": {
+        "batch_total_ms": 1330.565339,
+        "consistency_ms": 35.62975,
+        "ontology_load_ms": 1023.493907,
+        "oracle_query_max_ms": 0.341975,
+        "oracle_query_median_ms": 0.341975,
+        "oracle_query_min_ms": 0.341975,
+        "oracle_scan_ms": 0.365103,
+        "oracle_warmup_types_ms": 165.793525,
+        "reasoner_init_ms": 96.08864,
+        "static_axiom_add_ms": 8.685692,
+        "static_axiom_build_ms": 0.47872
+      },
+      "isolated_inferred_request_types": [
+        "AccessRequest",
+        "Thing"
+      ],
+      "isolated_owl_decision": "UNDETERMINED",
+      "isolated_query_ms": 0.341975,
+      "labels": [
+        "OWA-ALL-UNKNOWN"
+      ],
+      "ordinal": 1,
+      "state": {
+        "authentication": "UNKNOWN",
+        "context": "UNKNOWN",
+        "location": "UNKNOWN",
+        "resource": "UNKNOWN",
+        "role": "UNKNOWN",
+        "trust": "UNKNOWN"
+      },
+      "state_index": 0
+    },
+    {
+      "batched_owl_decision": "UNDETERMINED",
+      "compiled_decision": "UNDETERMINED",
+      "complete": false,
+      "equivalent": true,
+      "isolated_batch_timings_ms": {
+        "batch_total_ms": 130.76557,
+        "consistency_ms": 9.136961,
+        "ontology_load_ms": 26.559603,
+        "oracle_query_max_ms": 0.504015,
+        "oracle_query_median_ms": 0.504015,
+        "oracle_query_min_ms": 0.504015,
+        "oracle_scan_ms": 0.537223,
+        "oracle_warmup_types_ms": 85.676939,
+        "reasoner_init_ms": 5.49706,
+        "static_axiom_add_ms": 3.030268,
+        "static_axiom_build_ms": 0.300576
+      },
+      "isolated_inferred_request_types": [
+        "AccessRequest",
+        "NormalRequest",
+        "RoleAuthorizedRequest",
+        "StandardResourceRequest",
+        "Thing",
+        "ValidLocationRequest"
+      ],
+      "isolated_owl_decision": "UNDETERMINED",
+      "isolated_query_ms": 0.504015,
+      "labels": [
+        "PARTIAL-AUTH-TRUST-UNKNOWN"
+      ],
+      "ordinal": 2,
+      "state": {
+        "authentication": "UNKNOWN",
+        "context": "NORMAL",
+        "location": "AUTHORIZED",
+        "resource": "STANDARD",
+        "role": "AUTHORIZED",
+        "trust": "UNKNOWN"
+      },
+      "state_index": 160
+    },
+    {
+      "batched_owl_decision": "UNDETERMINED",
+      "compiled_decision": "UNDETERMINED",
+      "complete": false,
+      "equivalent": true,
+      "isolated_batch_timings_ms": {
+        "batch_total_ms": 117.634172,
+        "consistency_ms": 4.073367,
+        "ontology_load_ms": 29.040498,
+        "oracle_query_max_ms": 0.711067,
+        "oracle_query_median_ms": 0.711067,
+        "oracle_query_min_ms": 0.711067,
+        "oracle_scan_ms": 0.737386,
+        "oracle_warmup_types_ms": 73.180613,
+        "reasoner_init_ms": 6.344307,
+        "static_axiom_add_ms": 3.72556,
+        "static_axiom_build_ms": 0.495709
+      },
+      "isolated_inferred_request_types": [
+        "AccessRequest",
+        "HighTrustRequest",
+        "NormalRequest",
+        "RoleAuthorizedRequest",
+        "StandardResourceRequest",
+        "StandardTrustSatisfiedRequest",
+        "Thing",
+        "TrustSatisfiedRequest",
+        "ValidLocationRequest"
+      ],
+      "isolated_owl_decision": "UNDETERMINED",
+      "isolated_query_ms": 0.711067,
+      "labels": [
+        "OWA-MISSING-AUTH"
+      ],
+      "ordinal": 3,
+      "state": {
+        "authentication": "UNKNOWN",
+        "context": "NORMAL",
+        "location": "AUTHORIZED",
+        "resource": "STANDARD",
+        "role": "AUTHORIZED",
+        "trust": "HIGH"
+      },
+      "state_index": 163
+    },
+    {
+      "batched_owl_decision": "DENY",
+      "compiled_decision": "DENY",
+      "complete": true,
+      "equivalent": true,
+      "isolated_batch_timings_ms": {
+        "batch_total_ms": 65.510188,
+        "consistency_ms": 5.66027,
+        "ontology_load_ms": 17.093925,
+        "oracle_query_max_ms": 0.509794,
+        "oracle_query_median_ms": 0.509794,
+        "oracle_query_min_ms": 0.509794,
+        "oracle_scan_ms": 0.540275,
+        "oracle_warmup_types_ms": 35.379937,
+        "reasoner_init_ms": 3.741216,
+        "static_axiom_add_ms": 2.781708,
+        "static_axiom_build_ms": 0.289183
+      },
+      "isolated_inferred_request_types": [
+        "AccessRequest",
+        "DeniedRequest",
+        "HighTrustRequest",
+        "NormalRequest",
+        "RoleAuthorizedRequest",
+        "StandardResourceRequest",
+        "StandardTrustSatisfiedRequest",
+        "Thing",
+        "TrustSatisfiedRequest",
+        "UnauthenticatedRequest",
+        "ValidLocationRequest"
+      ],
+      "isolated_owl_decision": "DENY",
+      "isolated_query_ms": 0.509794,
+      "labels": [
+        "S2"
+      ],
+      "ordinal": 4,
+      "state": {
+        "authentication": "FALSE",
+        "context": "NORMAL",
+        "location": "AUTHORIZED",
+        "resource": "STANDARD",
+        "role": "AUTHORIZED",
+        "trust": "HIGH"
+      },
+      "state_index": 487
+    },
+    {
+      "batched_owl_decision": "DENY",
+      "compiled_decision": "DENY",
+      "complete": true,
+      "equivalent": true,
+      "isolated_batch_timings_ms": {
+        "batch_total_ms": 122.588598,
+        "consistency_ms": 3.132385,
+        "ontology_load_ms": 14.13185,
+        "oracle_query_max_ms": 0.565586,
+        "oracle_query_median_ms": 0.565586,
+        "oracle_query_min_ms": 0.565586,
+        "oracle_scan_ms": 0.590459,
+        "oracle_warmup_types_ms": 98.04341,
+        "reasoner_init_ms": 3.671464,
+        "static_axiom_add_ms": 2.702883,
+        "static_axiom_build_ms": 0.291397
+      },
+      "isolated_inferred_request_types": [
+        "AccessRequest",
+        "DeniedRequest",
+        "EmergencyRequest",
+        "HighTrustRequest",
+        "RoleAuthorizedRequest",
+        "StandardResourceRequest",
+        "StandardTrustSatisfiedRequest",
+        "Thing",
+        "TrustSatisfiedRequest",
+        "UnauthenticatedRequest",
+        "ValidLocationRequest"
+      ],
+      "isolated_owl_decision": "DENY",
+      "isolated_query_ms": 0.565586,
+      "labels": [
+        "COMPLETE-EMERGENCY-UNAUTHENTICATED"
+      ],
+      "ordinal": 5,
+      "state": {
+        "authentication": "FALSE",
+        "context": "EMERGENCY",
+        "location": "AUTHORIZED",
+        "resource": "STANDARD",
+        "role": "AUTHORIZED",
+        "trust": "HIGH"
+      },
+      "state_index": 499
+    },
+    {
+      "batched_owl_decision": "UNDETERMINED",
+      "compiled_decision": "UNDETERMINED",
+      "complete": false,
+      "equivalent": true,
+      "isolated_batch_timings_ms": {
+        "batch_total_ms": 92.66762,
+        "consistency_ms": 7.314943,
+        "ontology_load_ms": 17.697725,
+        "oracle_query_max_ms": 0.659541,
+        "oracle_query_median_ms": 0.659541,
+        "oracle_query_min_ms": 0.659541,
+        "oracle_scan_ms": 0.701114,
+        "oracle_warmup_types_ms": 56.202943,
+        "reasoner_init_ms": 6.100153,
+        "static_axiom_add_ms": 4.157854,
+        "static_axiom_build_ms": 0.462739
+      },
+      "isolated_inferred_request_types": [
+        "AccessRequest",
+        "AuthenticatedRequest",
+        "HighTrustRequest",
+        "NormalRequest",
+        "StandardResourceRequest",
+        "StandardTrustSatisfiedRequest",
+        "Thing",
+        "TrustSatisfiedRequest",
+        "ValidLocationRequest"
+      ],
+      "isolated_owl_decision": "UNDETERMINED",
+      "isolated_query_ms": 0.659541,
+      "labels": [
+        "OWA-MISSING-ROLE"
+      ],
+      "ordinal": 6,
+      "state": {
+        "authentication": "TRUE",
+        "context": "NORMAL",
+        "location": "AUTHORIZED",
+        "resource": "STANDARD",
+        "role": "UNKNOWN",
+        "trust": "HIGH"
+      },
+      "state_index": 703
+    },
+    {
+      "batched_owl_decision": "UNDETERMINED",
+      "compiled_decision": "UNDETERMINED",
+      "complete": false,
+      "equivalent": true,
+      "isolated_batch_timings_ms": {
+        "batch_total_ms": 143.333484,
+        "consistency_ms": 5.111732,
+        "ontology_load_ms": 16.527792,
+        "oracle_query_max_ms": 0.707616,
+        "oracle_query_median_ms": 0.707616,
+        "oracle_query_min_ms": 0.707616,
+        "oracle_scan_ms": 0.74105,
+        "oracle_warmup_types_ms": 111.944564,
+        "reasoner_init_ms": 4.677323,
+        "static_axiom_add_ms": 3.803763,
+        "static_axiom_build_ms": 0.489012
+      },
+      "isolated_inferred_request_types": [
+        "AccessRequest",
+        "AuthenticatedRequest",
+        "HighTrustRequest",
+        "RoleAuthorizedRequest",
+        "StandardResourceRequest",
+        "StandardTrustSatisfiedRequest",
+        "Thing",
+        "TrustSatisfiedRequest"
+      ],
+      "isolated_owl_decision": "UNDETERMINED",
+      "isolated_query_ms": 0.707616,
+      "labels": [
+        "PARTIAL-CONTEXT-LOCATION-UNKNOWN"
+      ],
+      "ordinal": 7,
+      "state": {
+        "authentication": "TRUE",
+        "context": "UNKNOWN",
+        "location": "UNKNOWN",
+        "resource": "STANDARD",
+        "role": "AUTHORIZED",
+        "trust": "HIGH"
+      },
+      "state_index": 763
+    },
+    {
+      "batched_owl_decision": "UNDETERMINED",
+      "compiled_decision": "UNDETERMINED",
+      "complete": false,
+      "equivalent": true,
+      "isolated_batch_timings_ms": {
+        "batch_total_ms": 79.464529,
+        "consistency_ms": 6.726219,
+        "ontology_load_ms": 16.558746,
+        "oracle_query_max_ms": 0.600531,
+        "oracle_query_median_ms": 0.600531,
+        "oracle_query_min_ms": 0.600531,
+        "oracle_scan_ms": 0.627353,
+        "oracle_warmup_types_ms": 46.449099,
+        "reasoner_init_ms": 4.605616,
+        "static_axiom_add_ms": 4.059551,
+        "static_axiom_build_ms": 0.405175
+      },
+      "isolated_inferred_request_types": [
+        "AccessRequest",
+        "AuthenticatedRequest",
+        "HighTrustRequest",
+        "NormalRequest",
+        "RoleAuthorizedRequest",
+        "StandardResourceRequest",
+        "StandardTrustSatisfiedRequest",
+        "Thing",
+        "TrustSatisfiedRequest"
+      ],
+      "isolated_owl_decision": "UNDETERMINED",
+      "isolated_query_ms": 0.600531,
+      "labels": [
+        "OWA-MISSING-LOCATION"
+      ],
+      "ordinal": 8,
+      "state": {
+        "authentication": "TRUE",
+        "context": "NORMAL",
+        "location": "UNKNOWN",
+        "resource": "STANDARD",
+        "role": "AUTHORIZED",
+        "trust": "HIGH"
+      },
+      "state_index": 775
+    },
+    {
+      "batched_owl_decision": "UNDETERMINED",
+      "compiled_decision": "UNDETERMINED",
+      "complete": false,
+      "equivalent": true,
+      "isolated_batch_timings_ms": {
+        "batch_total_ms": 142.893292,
+        "consistency_ms": 4.849095,
+        "ontology_load_ms": 12.973777,
+        "oracle_query_max_ms": 0.709584,
+        "oracle_query_median_ms": 0.709584,
+        "oracle_query_min_ms": 0.709584,
+        "oracle_scan_ms": 0.747472,
+        "oracle_warmup_types_ms": 116.496818,
+        "reasoner_init_ms": 3.845606,
+        "static_axiom_add_ms": 3.544876,
+        "static_axiom_build_ms": 0.407347
+      },
+      "isolated_inferred_request_types": [
+        "AccessRequest",
+        "AuthenticatedRequest",
+        "HighTrustRequest",
+        "RoleAuthorizedRequest",
+        "StandardResourceRequest",
+        "StandardTrustSatisfiedRequest",
+        "Thing",
+        "TrustSatisfiedRequest",
+        "ValidLocationRequest"
+      ],
+      "isolated_owl_decision": "UNDETERMINED",
+      "isolated_query_ms": 0.709584,
+      "labels": [
+        "OWA-MISSING-CONTEXT"
+      ],
+      "ordinal": 9,
+      "state": {
+        "authentication": "TRUE",
+        "context": "UNKNOWN",
+        "location": "AUTHORIZED",
+        "resource": "STANDARD",
+        "role": "AUTHORIZED",
+        "trust": "HIGH"
+      },
+      "state_index": 799
+    },
+    {
+      "batched_owl_decision": "UNDETERMINED",
+      "compiled_decision": "UNDETERMINED",
+      "complete": false,
+      "equivalent": true,
+      "isolated_batch_timings_ms": {
+        "batch_total_ms": 46.827375,
+        "consistency_ms": 3.139706,
+        "ontology_load_ms": 13.113486,
+        "oracle_query_max_ms": 0.31476,
+        "oracle_query_median_ms": 0.31476,
+        "oracle_query_min_ms": 0.31476,
+        "oracle_scan_ms": 0.33905,
+        "oracle_warmup_types_ms": 21.452293,
+        "reasoner_init_ms": 4.631611,
+        "static_axiom_add_ms": 3.700868,
+        "static_axiom_build_ms": 0.419884
+      },
+      "isolated_inferred_request_types": [
+        "AccessRequest",
+        "AuthenticatedRequest",
+        "NormalRequest",
+        "RoleAuthorizedRequest",
+        "Thing",
+        "ValidLocationRequest"
+      ],
+      "isolated_owl_decision": "UNDETERMINED",
+      "isolated_query_ms": 0.31476,
+      "labels": [
+        "PARTIAL-RESOURCE-TRUST-UNKNOWN"
+      ],
+      "ordinal": 10,
+      "state": {
+        "authentication": "TRUE",
+        "context": "NORMAL",
+        "location": "AUTHORIZED",
+        "resource": "UNKNOWN",
+        "role": "AUTHORIZED",
+        "trust": "UNKNOWN"
+      },
+      "state_index": 804
+    },
+    {
+      "batched_owl_decision": "UNDETERMINED",
+      "compiled_decision": "UNDETERMINED",
+      "complete": false,
+      "equivalent": true,
+      "isolated_batch_timings_ms": {
+        "batch_total_ms": 37.716957,
+        "consistency_ms": 3.173744,
+        "ontology_load_ms": 8.277768,
+        "oracle_query_max_ms": 0.476513,
+        "oracle_query_median_ms": 0.476513,
+        "oracle_query_min_ms": 0.476513,
+        "oracle_scan_ms": 0.512533,
+        "oracle_warmup_types_ms": 20.330731,
+        "reasoner_init_ms": 2.763779,
+        "static_axiom_add_ms": 2.357243,
+        "static_axiom_build_ms": 0.278664
+      },
+      "isolated_inferred_request_types": [
+        "AccessRequest",
+        "AuthenticatedRequest",
+        "HighTrustRequest",
+        "NormalRequest",
+        "RoleAuthorizedRequest",
+        "Thing",
+        "ValidLocationRequest"
+      ],
+      "isolated_owl_decision": "UNDETERMINED",
+      "isolated_query_ms": 0.476513,
+      "labels": [
+        "OWA-MISSING-RESOURCE"
+      ],
+      "ordinal": 11,
+      "state": {
+        "authentication": "TRUE",
+        "context": "NORMAL",
+        "location": "AUTHORIZED",
+        "resource": "UNKNOWN",
+        "role": "AUTHORIZED",
+        "trust": "HIGH"
+      },
+      "state_index": 807
+    },
+    {
+      "batched_owl_decision": "UNDETERMINED",
+      "compiled_decision": "UNDETERMINED",
+      "complete": false,
+      "equivalent": true,
+      "isolated_batch_timings_ms": {
+        "batch_total_ms": 62.405232,
+        "consistency_ms": 2.847736,
+        "ontology_load_ms": 8.088261,
+        "oracle_query_max_ms": 0.614806,
+        "oracle_query_median_ms": 0.614806,
+        "oracle_query_min_ms": 0.614806,
+        "oracle_scan_ms": 0.65007,
+        "oracle_warmup_types_ms": 45.519365,
+        "reasoner_init_ms": 2.580112,
+        "static_axiom_add_ms": 2.407209,
+        "static_axiom_build_ms": 0.287826
+      },
+      "isolated_inferred_request_types": [
+        "AccessRequest",
+        "AuthenticatedRequest",
+        "NormalRequest",
+        "RoleAuthorizedRequest",
+        "StandardResourceRequest",
+        "Thing",
+        "ValidLocationRequest"
+      ],
+      "isolated_owl_decision": "UNDETERMINED",
+      "isolated_query_ms": 0.614806,
+      "labels": [
+        "OWA-MISSING-TRUST"
+      ],
+      "ordinal": 12,
+      "state": {
+        "authentication": "TRUE",
+        "context": "NORMAL",
+        "location": "AUTHORIZED",
+        "resource": "STANDARD",
+        "role": "AUTHORIZED",
+        "trust": "UNKNOWN"
+      },
+      "state_index": 808
+    },
+    {
+      "batched_owl_decision": "DENY",
+      "compiled_decision": "DENY",
+      "complete": true,
+      "equivalent": true,
+      "isolated_batch_timings_ms": {
+        "batch_total_ms": 51.027051,
+        "consistency_ms": 3.754017,
+        "ontology_load_ms": 11.789549,
+        "oracle_query_max_ms": 0.4083,
+        "oracle_query_median_ms": 0.4083,
+        "oracle_query_min_ms": 0.4083,
+        "oracle_scan_ms": 0.434068,
+        "oracle_warmup_types_ms": 26.836533,
+        "reasoner_init_ms": 4.079212,
+        "static_axiom_add_ms": 3.654779,
+        "static_axiom_build_ms": 0.44834
+      },
+      "isolated_inferred_request_types": [
+        "AccessRequest",
+        "AuthenticatedRequest",
+        "DeniedRequest",
+        "LowTrustRequest",
+        "NormalRequest",
+        "RoleAuthorizedRequest",
+        "StandardResourceRequest",
+        "Thing",
+        "ValidLocationRequest"
+      ],
+      "isolated_owl_decision": "DENY",
+      "isolated_query_ms": 0.4083,
+      "labels": [
+        "S5",
+        "S10-B"
+      ],
+      "ordinal": 13,
+      "state": {
+        "authentication": "TRUE",
+        "context": "NORMAL",
+        "location": "AUTHORIZED",
+        "resource": "STANDARD",
+        "role": "AUTHORIZED",
+        "trust": "LOW"
+      },
+      "state_index": 809
+    },
+    {
+      "batched_owl_decision": "PERMIT",
+      "compiled_decision": "PERMIT",
+      "complete": true,
+      "equivalent": true,
+      "isolated_batch_timings_ms": {
+        "batch_total_ms": 122.118739,
+        "consistency_ms": 3.870163,
+        "ontology_load_ms": 7.990227,
+        "oracle_query_max_ms": 0.875204,
+        "oracle_query_median_ms": 0.875204,
+        "oracle_query_min_ms": 0.875204,
+        "oracle_scan_ms": 0.912397,
+        "oracle_warmup_types_ms": 104.227173,
+        "reasoner_init_ms": 2.532047,
+        "static_axiom_add_ms": 2.268988,
+        "static_axiom_build_ms": 0.290777
+      },
+      "isolated_inferred_request_types": [
+        "AccessRequest",
+        "AuthenticatedRequest",
+        "MediumTrustRequest",
+        "NormalPermittedRequest",
+        "NormalRequest",
+        "PermittedRequest",
+        "RoleAuthorizedRequest",
+        "StandardResourceRequest",
+        "StandardTrustSatisfiedRequest",
+        "Thing",
+        "TrustSatisfiedRequest",
+        "ValidLocationRequest"
+      ],
+      "isolated_owl_decision": "PERMIT",
+      "isolated_query_ms": 0.875204,
+      "labels": [
+        "COMPLETE-STANDARD-MEDIUM"
+      ],
+      "ordinal": 14,
+      "state": {
+        "authentication": "TRUE",
+        "context": "NORMAL",
+        "location": "AUTHORIZED",
+        "resource": "STANDARD",
+        "role": "AUTHORIZED",
+        "trust": "MEDIUM"
+      },
+      "state_index": 810
+    },
+    {
+      "batched_owl_decision": "PERMIT",
+      "compiled_decision": "PERMIT",
+      "complete": true,
+      "equivalent": true,
+      "isolated_batch_timings_ms": {
+        "batch_total_ms": 56.195995,
+        "consistency_ms": 4.409089,
+        "ontology_load_ms": 12.616169,
+        "oracle_query_max_ms": 0.480895,
+        "oracle_query_median_ms": 0.480895,
+        "oracle_query_min_ms": 0.480895,
+        "oracle_scan_ms": 0.50594,
+        "oracle_warmup_types_ms": 29.913954,
+        "reasoner_init_ms": 4.345931,
+        "static_axiom_add_ms": 3.925494,
+        "static_axiom_build_ms": 0.445256
+      },
+      "isolated_inferred_request_types": [
+        "AccessRequest",
+        "AuthenticatedRequest",
+        "HighTrustRequest",
+        "NormalPermittedRequest",
+        "NormalRequest",
+        "PermittedRequest",
+        "RoleAuthorizedRequest",
+        "StandardResourceRequest",
+        "StandardTrustSatisfiedRequest",
+        "Thing",
+        "TrustSatisfiedRequest",
+        "ValidLocationRequest"
+      ],
+      "isolated_owl_decision": "PERMIT",
+      "isolated_query_ms": 0.480895,
+      "labels": [
+        "S1",
+        "S10-A"
+      ],
+      "ordinal": 15,
+      "state": {
+        "authentication": "TRUE",
+        "context": "NORMAL",
+        "location": "AUTHORIZED",
+        "resource": "STANDARD",
+        "role": "AUTHORIZED",
+        "trust": "HIGH"
+      },
+      "state_index": 811
+    },
+    {
+      "batched_owl_decision": "DENY",
+      "compiled_decision": "DENY",
+      "complete": true,
+      "equivalent": true,
+      "isolated_batch_timings_ms": {
+        "batch_total_ms": 76.557494,
+        "consistency_ms": 3.021499,
+        "ontology_load_ms": 14.211946,
+        "oracle_query_max_ms": 0.592907,
+        "oracle_query_median_ms": 0.592907,
+        "oracle_query_min_ms": 0.592907,
+        "oracle_scan_ms": 0.616705,
+        "oracle_warmup_types_ms": 53.449057,
+        "reasoner_init_ms": 2.673233,
+        "static_axiom_add_ms": 2.252244,
+        "static_axiom_build_ms": 0.309846
+      },
+      "isolated_inferred_request_types": [
+        "AccessRequest",
+        "AuthenticatedRequest",
+        "CriticalMediumTrustRequest",
+        "CriticalResourceRequest",
+        "DeniedRequest",
+        "MediumTrustRequest",
+        "NormalRequest",
+        "RoleAuthorizedRequest",
+        "Thing",
+        "ValidLocationRequest"
+      ],
+      "isolated_owl_decision": "DENY",
+      "isolated_query_ms": 0.592907,
+      "labels": [
+        "S6"
+      ],
+      "ordinal": 16,
+      "state": {
+        "authentication": "TRUE",
+        "context": "NORMAL",
+        "location": "AUTHORIZED",
+        "resource": "CRITICAL",
+        "role": "AUTHORIZED",
+        "trust": "MEDIUM"
+      },
+      "state_index": 814
+    },
+    {
+      "batched_owl_decision": "PERMIT",
+      "compiled_decision": "PERMIT",
+      "complete": true,
+      "equivalent": true,
+      "isolated_batch_timings_ms": {
+        "batch_total_ms": 44.454551,
+        "consistency_ms": 4.832558,
+        "ontology_load_ms": 7.489288,
+        "oracle_query_max_ms": 0.477526,
+        "oracle_query_median_ms": 0.477526,
+        "oracle_query_min_ms": 0.477526,
+        "oracle_scan_ms": 0.502676,
+        "oracle_warmup_types_ms": 26.328711,
+        "reasoner_init_ms": 2.978806,
+        "static_axiom_add_ms": 2.030025,
+        "static_axiom_build_ms": 0.269761
+      },
+      "isolated_inferred_request_types": [
+        "AccessRequest",
+        "AuthenticatedRequest",
+        "CriticalResourceRequest",
+        "CriticalTrustSatisfiedRequest",
+        "HighTrustRequest",
+        "NormalPermittedRequest",
+        "NormalRequest",
+        "PermittedRequest",
+        "RoleAuthorizedRequest",
+        "Thing",
+        "TrustSatisfiedRequest",
+        "ValidLocationRequest"
+      ],
+      "isolated_owl_decision": "PERMIT",
+      "isolated_query_ms": 0.477526,
+      "labels": [
+        "COMPLETE-CRITICAL-HIGH"
+      ],
+      "ordinal": 17,
+      "state": {
+        "authentication": "TRUE",
+        "context": "NORMAL",
+        "location": "AUTHORIZED",
+        "resource": "CRITICAL",
+        "role": "AUTHORIZED",
+        "trust": "HIGH"
+      },
+      "state_index": 815
+    },
+    {
+      "batched_owl_decision": "DENY",
+      "compiled_decision": "DENY",
+      "complete": true,
+      "equivalent": true,
+      "isolated_batch_timings_ms": {
+        "batch_total_ms": 34.826535,
+        "consistency_ms": 2.887288,
+        "ontology_load_ms": 7.520479,
+        "oracle_query_max_ms": 0.479794,
+        "oracle_query_median_ms": 0.479794,
+        "oracle_query_min_ms": 0.479794,
+        "oracle_scan_ms": 0.504026,
+        "oracle_warmup_types_ms": 19.298571,
+        "reasoner_init_ms": 2.232151,
+        "static_axiom_add_ms": 2.07701,
+        "static_axiom_build_ms": 0.284243
+      },
+      "isolated_inferred_request_types": [
+        "AccessRequest",
+        "AuthenticatedRequest",
+        "CriticalMediumTrustRequest",
+        "CriticalResourceRequest",
+        "DeniedRequest",
+        "EmergencyInsufficientTrustRequest",
+        "EmergencyRequest",
+        "MediumTrustRequest",
+        "RoleAuthorizedRequest",
+        "Thing",
+        "ValidLocationRequest"
+      ],
+      "isolated_owl_decision": "DENY",
+      "isolated_query_ms": 0.479794,
+      "labels": [
+        "COMPLETE-EMERGENCY-CRITICAL-MEDIUM"
+      ],
+      "ordinal": 18,
+      "state": {
+        "authentication": "TRUE",
+        "context": "EMERGENCY",
+        "location": "AUTHORIZED",
+        "resource": "CRITICAL",
+        "role": "AUTHORIZED",
+        "trust": "MEDIUM"
+      },
+      "state_index": 826
+    },
+    {
+      "batched_owl_decision": "PERMIT",
+      "compiled_decision": "PERMIT",
+      "complete": true,
+      "equivalent": true,
+      "isolated_batch_timings_ms": {
+        "batch_total_ms": 35.70095,
+        "consistency_ms": 2.626527,
+        "ontology_load_ms": 7.919438,
+        "oracle_query_max_ms": 0.489995,
+        "oracle_query_median_ms": 0.489995,
+        "oracle_query_min_ms": 0.489995,
+        "oracle_scan_ms": 0.51435,
+        "oracle_warmup_types_ms": 19.190497,
+        "reasoner_init_ms": 2.786613,
+        "static_axiom_add_ms": 2.356826,
+        "static_axiom_build_ms": 0.282906
+      },
+      "isolated_inferred_request_types": [
+        "AccessRequest",
+        "AuthenticatedRequest",
+        "CriticalResourceRequest",
+        "CriticalTrustSatisfiedRequest",
+        "EmergencyPermittedRequest",
+        "EmergencyRequest",
+        "HighTrustRequest",
+        "PermittedRequest",
+        "RoleAuthorizedRequest",
+        "Thing",
+        "TrustSatisfiedRequest",
+        "ValidLocationRequest"
+      ],
+      "isolated_owl_decision": "PERMIT",
+      "isolated_query_ms": 0.489995,
+      "labels": [
+        "S9"
+      ],
+      "ordinal": 19,
+      "state": {
+        "authentication": "TRUE",
+        "context": "EMERGENCY",
+        "location": "AUTHORIZED",
+        "resource": "CRITICAL",
+        "role": "AUTHORIZED",
+        "trust": "HIGH"
+      },
+      "state_index": 827
+    },
+    {
+      "batched_owl_decision": "DENY",
+      "compiled_decision": "DENY",
+      "complete": true,
+      "equivalent": true,
+      "isolated_batch_timings_ms": {
+        "batch_total_ms": 36.860753,
+        "consistency_ms": 3.475623,
+        "ontology_load_ms": 8.077263,
+        "oracle_query_max_ms": 0.458955,
+        "oracle_query_median_ms": 0.458955,
+        "oracle_query_min_ms": 0.458955,
+        "oracle_scan_ms": 0.484318,
+        "oracle_warmup_types_ms": 19.84871,
+        "reasoner_init_ms": 2.443166,
+        "static_axiom_add_ms": 2.21893,
+        "static_axiom_build_ms": 0.289139
+      },
+      "isolated_inferred_request_types": [
+        "AccessRequest",
+        "AuthenticatedRequest",
+        "DeniedRequest",
+        "HighTrustRequest",
+        "InvalidLocationRequest",
+        "NormalInvalidLocationRequest",
+        "NormalRequest",
+        "RoleAuthorizedRequest",
+        "StandardResourceRequest",
+        "StandardTrustSatisfiedRequest",
+        "Thing",
+        "TrustSatisfiedRequest"
+      ],
+      "isolated_owl_decision": "DENY",
+      "isolated_query_ms": 0.458955,
+      "labels": [
+        "S4"
+      ],
+      "ordinal": 20,
+      "state": {
+        "authentication": "TRUE",
+        "context": "NORMAL",
+        "location": "UNAUTHORIZED",
+        "resource": "STANDARD",
+        "role": "AUTHORIZED",
+        "trust": "HIGH"
+      },
+      "state_index": 847
+    },
+    {
+      "batched_owl_decision": "DENY",
+      "compiled_decision": "DENY",
+      "complete": true,
+      "equivalent": true,
+      "isolated_batch_timings_ms": {
+        "batch_total_ms": 33.959393,
+        "consistency_ms": 2.930834,
+        "ontology_load_ms": 7.807456,
+        "oracle_query_max_ms": 0.386395,
+        "oracle_query_median_ms": 0.386395,
+        "oracle_query_min_ms": 0.386395,
+        "oracle_scan_ms": 0.410865,
+        "oracle_warmup_types_ms": 17.30217,
+        "reasoner_init_ms": 2.902401,
+        "static_axiom_add_ms": 2.263287,
+        "static_axiom_build_ms": 0.320087
+      },
+      "isolated_inferred_request_types": [
+        "AccessRequest",
+        "AuthenticatedRequest",
+        "DeniedRequest",
+        "EmergencyInsufficientTrustRequest",
+        "EmergencyRequest",
+        "InvalidLocationRequest",
+        "LowTrustRequest",
+        "RoleAuthorizedRequest",
+        "StandardResourceRequest",
+        "Thing"
+      ],
+      "isolated_owl_decision": "DENY",
+      "isolated_query_ms": 0.386395,
+      "labels": [
+        "S8"
+      ],
+      "ordinal": 21,
+      "state": {
+        "authentication": "TRUE",
+        "context": "EMERGENCY",
+        "location": "UNAUTHORIZED",
+        "resource": "STANDARD",
+        "role": "AUTHORIZED",
+        "trust": "LOW"
+      },
+      "state_index": 857
+    },
+    {
+      "batched_owl_decision": "PERMIT",
+      "compiled_decision": "PERMIT",
+      "complete": true,
+      "equivalent": true,
+      "isolated_batch_timings_ms": {
+        "batch_total_ms": 40.077911,
+        "consistency_ms": 3.529144,
+        "ontology_load_ms": 7.797322,
+        "oracle_query_max_ms": 0.721498,
+        "oracle_query_median_ms": 0.721498,
+        "oracle_query_min_ms": 0.721498,
+        "oracle_scan_ms": 0.760522,
+        "oracle_warmup_types_ms": 22.917758,
+        "reasoner_init_ms": 2.321624,
+        "static_axiom_add_ms": 2.429695,
+        "static_axiom_build_ms": 0.296396
+      },
+      "isolated_inferred_request_types": [
+        "AccessRequest",
+        "AuthenticatedRequest",
+        "EmergencyPermittedRequest",
+        "EmergencyRequest",
+        "HighTrustRequest",
+        "InvalidLocationRequest",
+        "PermittedRequest",
+        "RoleAuthorizedRequest",
+        "StandardResourceRequest",
+        "StandardTrustSatisfiedRequest",
+        "Thing",
+        "TrustSatisfiedRequest"
+      ],
+      "isolated_owl_decision": "PERMIT",
+      "isolated_query_ms": 0.721498,
+      "labels": [
+        "S7"
+      ],
+      "ordinal": 22,
+      "state": {
+        "authentication": "TRUE",
+        "context": "EMERGENCY",
+        "location": "UNAUTHORIZED",
+        "resource": "STANDARD",
+        "role": "AUTHORIZED",
+        "trust": "HIGH"
+      },
+      "state_index": 859
+    },
+    {
+      "batched_owl_decision": "DENY",
+      "compiled_decision": "DENY",
+      "complete": true,
+      "equivalent": true,
+      "isolated_batch_timings_ms": {
+        "batch_total_ms": 79.266619,
+        "consistency_ms": 3.215333,
+        "ontology_load_ms": 6.717091,
+        "oracle_query_max_ms": 0.505435,
+        "oracle_query_median_ms": 0.505435,
+        "oracle_query_min_ms": 0.505435,
+        "oracle_scan_ms": 0.530764,
+        "oracle_warmup_types_ms": 63.622074,
+        "reasoner_init_ms": 2.565017,
+        "static_axiom_add_ms": 2.293234,
+        "static_axiom_build_ms": 0.299785
+      },
+      "isolated_inferred_request_types": [
+        "AccessRequest",
+        "AuthenticatedRequest",
+        "DeniedRequest",
+        "HighTrustRequest",
+        "NormalRequest",
+        "StandardResourceRequest",
+        "StandardTrustSatisfiedRequest",
+        "Thing",
+        "TrustSatisfiedRequest",
+        "UnauthorizedRoleRequest",
+        "ValidLocationRequest"
+      ],
+      "isolated_owl_decision": "DENY",
+      "isolated_query_ms": 0.505435,
+      "labels": [
+        "S3"
+      ],
+      "ordinal": 23,
+      "state": {
+        "authentication": "TRUE",
+        "context": "NORMAL",
+        "location": "AUTHORIZED",
+        "resource": "STANDARD",
+        "role": "UNAUTHORIZED",
+        "trust": "HIGH"
+      },
+      "state_index": 919
+    },
+    {
+      "batched_owl_decision": "DENY",
+      "compiled_decision": "DENY",
+      "complete": true,
+      "equivalent": true,
+      "isolated_batch_timings_ms": {
+        "batch_total_ms": 31.353885,
+        "consistency_ms": 3.205695,
+        "ontology_load_ms": 6.621525,
+        "oracle_query_max_ms": 0.39213,
+        "oracle_query_median_ms": 0.39213,
+        "oracle_query_min_ms": 0.39213,
+        "oracle_scan_ms": 0.416362,
+        "oracle_warmup_types_ms": 16.377568,
+        "reasoner_init_ms": 2.199426,
+        "static_axiom_add_ms": 2.240139,
+        "static_axiom_build_ms": 0.270629
+      },
+      "isolated_inferred_request_types": [
+        "AccessRequest",
+        "AuthenticatedRequest",
+        "DeniedRequest",
+        "EmergencyRequest",
+        "HighTrustRequest",
+        "StandardResourceRequest",
+        "StandardTrustSatisfiedRequest",
+        "Thing",
+        "TrustSatisfiedRequest",
+        "UnauthorizedRoleRequest",
+        "ValidLocationRequest"
+      ],
+      "isolated_owl_decision": "DENY",
+      "isolated_query_ms": 0.39213,
+      "labels": [
+        "COMPLETE-EMERGENCY-UNAUTHORIZED-ROLE"
+      ],
+      "ordinal": 24,
+      "state": {
+        "authentication": "TRUE",
+        "context": "EMERGENCY",
+        "location": "AUTHORIZED",
+        "resource": "STANDARD",
+        "role": "UNAUTHORIZED",
+        "trust": "HIGH"
+      },
+      "state_index": 931
+    }
+  ],
+  "sample_definition": {
+    "canonical_aliases": {
+      "S10-A": "S1",
+      "S10-B": "S5"
+    },
+    "complete_states": 14,
+    "partial_owa_states": 10,
+    "unique_states": 24
+  },
+  "summary": {
+    "expected": 24,
+    "failures": 0,
+    "isolated_query_max_ms": 0.875204,
+    "isolated_query_median_ms": 0.504725,
+    "passed": 24,
+    "total_program_ms_before_jvm_shutdown": 3017.114835
+  },
+  "validator": "EIoMT-Trust Batch-Invariance Gate",
+  "validator_version": "publication"
+}

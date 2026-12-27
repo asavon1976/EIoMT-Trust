@@ -1,0 +1,267 @@
+{
+  "profile": "EIoMT-Trust-P1",
+  "encoding": {
+    "trust": {
+      "undetermined": 0,
+      "untrusted": 1,
+      "conditional": 2,
+      "trusted": 3
+    },
+    "evidence": {
+      "POSITIVE": 0,
+      "NEGATIVE_NONCRITICAL": 1,
+      "CRITICAL_NEGATIVE": 2
+    },
+    "risk": {
+      "undeterminedRisk": 0,
+      "lowRisk": 1,
+      "mediumRisk": 2,
+      "highRisk": 3
+    },
+    "policy": {
+      "NORMAL": 0,
+      "EMERGENCY": 1
+    },
+    "decision": {
+      "deny": 0,
+      "permit": 1,
+      "permitWithRestrictions": 2,
+      "requireAdditionalVerification": 3
+    },
+    "constraint_bits": {
+      "READ_ONLY": 1,
+      "NO_FORWARD": 2
+    },
+    "verification": {
+      "NONE": 0,
+      "STRONGER_AUTHENTICATION": 1
+    }
+  },
+  "supported_constraint_mask": 3,
+  "trust_transition_table": [
+    [
+      2,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      3,
+      0,
+      1
+    ],
+    [
+      3,
+      2,
+      1
+    ]
+  ],
+  "risk_table": [
+    [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ]
+    ]
+  ],
+  "authorization_tables": [
+    [
+      [
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          0
+        ],
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    [
+      [
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          0
+        ],
+        [
+          2,
+          3,
+          0
+        ],
+        [
+          3,
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          3,
+          0
+        ],
+        [
+          2,
+          3,
+          0
+        ]
+      ]
+    ]
+  ]
+}

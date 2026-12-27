@@ -1,0 +1,136 @@
+@prefix eitc: <https://example.org/eiomt-trust/core#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/eiomt-trust/core> a owl:Ontology ;
+    rdfs:label "EIoMT-Trust Core Ontology"@en ;
+    owl:versionInfo "Publication release" .
+
+### Classes
+
+eitc:SecurityEntity a owl:Class .
+eitc:SecurityEvidence a owl:Class .
+eitc:InteractionRequest a owl:Class .
+eitc:Action a owl:Class .
+eitc:Resource a owl:Class .
+eitc:ContextSnapshot a owl:Class .
+eitc:TrustAssessment a owl:Class .
+eitc:TrustLevel a owl:Class .
+eitc:RiskAssessment a owl:Class .
+eitc:RiskLevel a owl:Class .
+eitc:SecurityPolicy a owl:Class .
+eitc:AuthorizationDecision a owl:Class .
+eitc:DecisionType a owl:Class .
+
+eitc:SecureSessionEvidence a owl:Class ;
+    rdfs:subClassOf eitc:SecurityEvidence .
+
+### Object properties
+
+eitc:aboutEntity a owl:ObjectProperty ;
+    rdfs:domain eitc:SecurityEvidence ; rdfs:range eitc:SecurityEntity .
+
+eitc:requestingEntity a owl:ObjectProperty ;
+    rdfs:domain eitc:InteractionRequest ; rdfs:range eitc:SecurityEntity .
+eitc:targetEntity a owl:ObjectProperty ;
+    rdfs:domain eitc:InteractionRequest ; rdfs:range eitc:SecurityEntity .
+
+eitc:requestedAction a owl:ObjectProperty ;
+    rdfs:domain eitc:InteractionRequest ; rdfs:range eitc:Action .
+
+eitc:requestedResource a owl:ObjectProperty ;
+    rdfs:domain eitc:InteractionRequest ; rdfs:range eitc:Resource .
+
+eitc:underContext a owl:ObjectProperty ;
+    rdfs:domain eitc:InteractionRequest ; rdfs:range eitc:ContextSnapshot .
+
+eitc:evaluatesRequest a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ; owl:unionOf (eitc:TrustAssessment eitc:RiskAssessment) ] ;
+    rdfs:range eitc:InteractionRequest .
+
+eitc:usesEvidence a owl:ObjectProperty ;
+    rdfs:range eitc:SecurityEvidence .
+
+eitc:hasTrustLevel a owl:ObjectProperty ;
+    rdfs:domain eitc:TrustAssessment ; rdfs:range eitc:TrustLevel .
+
+eitc:previousAssessment a owl:ObjectProperty ;
+    rdfs:range eitc:TrustAssessment .
+
+eitc:hasRiskLevel a owl:ObjectProperty ;
+    rdfs:domain eitc:RiskAssessment ; rdfs:range eitc:RiskLevel .
+
+eitc:appliesToAction a owl:ObjectProperty ;
+    rdfs:domain eitc:SecurityPolicy ; rdfs:range eitc:Action .
+
+eitc:appliesToResource a owl:ObjectProperty ;
+    rdfs:domain eitc:SecurityPolicy ; rdfs:range eitc:Resource .
+
+eitc:minimumTrustLevel a owl:ObjectProperty ;
+    rdfs:domain eitc:SecurityPolicy ; rdfs:range eitc:TrustLevel .
+
+eitc:maximumRiskLevel a owl:ObjectProperty ;
+    rdfs:domain eitc:SecurityPolicy ; rdfs:range eitc:RiskLevel .
+
+eitc:applicableContext a owl:ObjectProperty ;
+    rdfs:domain eitc:SecurityPolicy ; rdfs:range eitc:ContextSnapshot .
+
+eitc:respondsTo a owl:ObjectProperty ;
+    rdfs:domain eitc:AuthorizationDecision ; rdfs:range eitc:InteractionRequest .
+
+eitc:hasDecisionType a owl:ObjectProperty ;
+    rdfs:domain eitc:AuthorizationDecision ; rdfs:range eitc:DecisionType .
+
+eitc:basedOnTrustAssessment a owl:ObjectProperty ;
+    rdfs:domain eitc:AuthorizationDecision ; rdfs:range eitc:TrustAssessment .
+
+eitc:basedOnRiskAssessment a owl:ObjectProperty ;
+    rdfs:domain eitc:AuthorizationDecision ; rdfs:range eitc:RiskAssessment .
+
+eitc:appliesPolicy a owl:ObjectProperty ;
+    rdfs:domain eitc:AuthorizationDecision ; rdfs:range eitc:SecurityPolicy .
+
+### Data properties
+
+eitc:generatedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+eitc:validUntil a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+eitc:authenticationSuccessful a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+eitc:sessionEstablished a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+eitc:keyEstablishmentSuccessful a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+eitc:mechanismId a owl:DatatypeProperty ; rdfs:range xsd:string .
+eitc:sessionId a owl:DatatypeProperty ; rdfs:range xsd:string .
+eitc:evidenceKind a owl:DatatypeProperty ; rdfs:range xsd:string .
+eitc:decisionReasonCode a owl:DatatypeProperty ; rdfs:range xsd:string .
+eitc:restrictionCode a owl:DatatypeProperty ; rdfs:range xsd:string .
+eitc:evidenceScore a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+eitc:hasTrustScore a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+eitc:hasRiskScore a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+eitc:requestTime a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+eitc:capturedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+eitc:secureNetwork a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+eitc:emergencyContext a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+eitc:requiresSecureSession a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+eitc:priority a owl:DatatypeProperty ; rdfs:domain eitc:SecurityPolicy ; rdfs:range xsd:integer .
+
+### Controlled individuals
+
+eitc:undetermined a eitc:TrustLevel .
+eitc:untrusted a eitc:TrustLevel .
+eitc:conditional a eitc:TrustLevel .
+eitc:trusted a eitc:TrustLevel .
+eitc:undeterminedRisk a eitc:RiskLevel .
+eitc:lowRisk a eitc:RiskLevel .
+eitc:mediumRisk a eitc:RiskLevel .
+eitc:highRisk a eitc:RiskLevel .
+eitc:permit a eitc:DecisionType .
+eitc:deny a eitc:DecisionType .
+eitc:permitWithRestrictions a eitc:DecisionType .
+eitc:requireAdditionalVerification a eitc:DecisionType .
+eitc:send a eitc:Action .
+eitc:receive a eitc:Action .
+eitc:access a eitc:Action .
+eitc:modify a eitc:Action .
+eitc:forward a eitc:Action .
+eitc:establishCommunication a eitc:Action .

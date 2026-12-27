@@ -1,0 +1,95 @@
+{
+  "package": "EIoMT-Trust-Reproducibility-Package",
+  "artifacts": [
+    {
+      "file": "eiomt-core.ttl",
+      "role": "stable semantic vocabulary",
+      "sha256": "5ea4782a327ff751ca5003e1ccd424ccbc687d46ab6478c33f3473a3e5572d1a"
+    },
+    {
+      "file": "eiomt-experimental.ttl",
+      "role": "ME-SP active semantic modules",
+      "sha256": "ab77c195c70426a8cc65b9979d1c19a885083fc708d5c02a51f1c8c2efbb7b1a"
+    },
+    {
+      "file": "eiomt-shapes.ttl",
+      "role": "SHACL validation rules",
+      "sha256": "520117d6f2ab59e6f6237c3b235c1ea4590154ab37e9312a65941cdbfe611785"
+    },
+    {
+      "file": "eiomt-validation-dataset.ttl",
+      "role": "semantic validation dataset and trace instances",
+      "sha256": "2f7d21138756120fefebb21f9064a7efe4e4063d7e67957313e22bcf2e76f7b4"
+    },
+    {
+      "file": "trust-oracle.csv",
+      "role": "12-case Trust oracle",
+      "sha256": "3a987545b1ec3c9c91c88a3aca76c6603ca7c83a5b3c4ab4cf9ac47e9f7ba838"
+    },
+    {
+      "file": "risk-oracle.csv",
+      "role": "8 complete and 4 incomplete Risk cases",
+      "sha256": "c518f794577b1afd12fbcaa42d2f619ea240ce6a9385224601c7e913f614cd2b"
+    },
+    {
+      "file": "authorization-oracle.csv",
+      "role": "32-case Authorization oracle",
+      "sha256": "721a67c4e4b3c05b2a99af3fd3f89d1c2e810a037647da1683fb41f288df3e0c"
+    },
+    {
+      "file": "integrated-trace-oracle.csv",
+      "role": "ST1-ST6 expected trace",
+      "sha256": "3659c811abd6193a7897c73d3a47e24c234af39fc7131dd2ba59036cd2ef095c"
+    },
+    {
+      "file": "eiomt_test_harness.py",
+      "role": "semantic executable test harness",
+      "sha256": "6100e8a83587424c4bc8ef7eefa4cbfe9c588500f403c362325928c098805945"
+    },
+    {
+      "file": "requirements-test-harness.txt",
+      "role": "pinned RDF dependencies",
+      "sha256": "1b924ff99027d0a5309ee58f5d23a8e6b864eabaeb170efffbf4f27588b1c68c"
+    },
+    {
+      "file": "README-test-harness.md",
+      "role": "semantic harness instructions",
+      "sha256": "0b3d659fef461bacd35c8b07bf98538a253b555f922f8b2cb4a5e7fe7da06a8b"
+    },
+    {
+      "file": "test-harness-report.json",
+      "role": "semantic validation report",
+      "sha256": "c5d055cd242aa161d8d04ae8f8cdcb0c700aa366eba4d29f4c3738d3549b814a"
+    },
+    {
+      "file": "compiled-profile-p1.json",
+      "role": "restricted compiled profile P1",
+      "sha256": "8d84f6c335c17cacbb6606d0ea884a7626934109c4ac1c921baa30cd2f9fa7f6"
+    },
+    {
+      "file": "eiomt_compiled_verifier.py",
+      "role": "P1 equivalence and soundness verifier",
+      "sha256": "f0ea09d1655d120c9c88216d5b15a493d8bc9c19fd80a4766d0244aef83cfe3d"
+    },
+    {
+      "file": "README-compiled-profile-p1.md",
+      "role": "P1 execution instructions",
+      "sha256": "99a36ec6fbf035b08594e97a4be42f4e3019744b305f77fa59e6b753c4734482"
+    },
+    {
+      "file": "compiled-profile-p1-report.json",
+      "role": "P1 validation report",
+      "sha256": "4de2c4c5eed8807fcbffab416dc8051eabb73c4c04a447f28611035202f0233c"
+    },
+    {
+      "file": "run_reproducibility_gate.py",
+      "role": "single-command final gate",
+      "sha256": "86a22878519516467a3c67b26780d829516ca8012b9ec25c99f969813284e8ed"
+    },
+    {
+      "file": "README-reproducibility-package.md",
+      "role": "package entry point",
+      "sha256": "7c92787c29a7c09ad7257a227147100148c7b31251cd1eebbbd2240bb044738b"
+    }
+  ]
+}

@@ -1,0 +1,523 @@
+{
+  "compiler_version": "publication",
+  "equivalence": {
+    "complete_equivalence": {
+      "expected": 96,
+      "passed": 96
+    },
+    "equivalent_states": 972,
+    "mismatches": [],
+    "partial_owa_equivalence": {
+      "expected": 876,
+      "passed": 876
+    },
+    "result": "PASS",
+    "total_states": 972
+  },
+  "label": "COMPILATION",
+  "ontology": "ontology/eiomt-trust.owl",
+  "ontology_sha256": "38be902b2ad7250f339acc4e08418d1b29cd2a4a62534bea35152387b0e1483b",
+  "oracle": {
+    "batch_count": 21,
+    "batch_size": 48,
+    "batches": [
+      {
+        "axioms_added": 449,
+        "batch_index": 1,
+        "consistent": true,
+        "first_state_index": 0,
+        "last_state_index": 47,
+        "resumed_from_checkpoint": false,
+        "state_count": 48,
+        "timings_ms": {
+          "batch_total_ms": 3330.757596,
+          "consistency_ms": 134.005816,
+          "ontology_load_ms": 1146.919737,
+          "oracle_query_max_ms": 0.447899,
+          "oracle_query_median_ms": 0.261388,
+          "oracle_query_min_ms": 0.129641,
+          "oracle_scan_ms": 13.366275,
+          "oracle_warmup_types_ms": 1912.069663,
+          "reasoner_init_ms": 102.081491,
+          "static_axiom_add_ms": 21.385918,
+          "static_axiom_build_ms": 0.897829
+        }
+      },
+      {
+        "axioms_added": 449,
+        "batch_index": 2,
+        "consistent": true,
+        "first_state_index": 48,
+        "last_state_index": 95,
+        "resumed_from_checkpoint": false,
+        "state_count": 48,
+        "timings_ms": {
+          "batch_total_ms": 1522.476353,
+          "consistency_ms": 27.390251,
+          "ontology_load_ms": 31.752879,
+          "oracle_query_max_ms": 0.404094,
+          "oracle_query_median_ms": 0.221645,
+          "oracle_query_min_ms": 0.116471,
+          "oracle_scan_ms": 11.511778,
+          "oracle_warmup_types_ms": 1423.7161,
+          "reasoner_init_ms": 9.833678,
+          "static_axiom_add_ms": 17.19786,
+          "static_axiom_build_ms": 1.03538
+        }
+      },
+      {
+        "axioms_added": 449,
+        "batch_index": 3,
+        "consistent": true,
+        "first_state_index": 96,
+        "last_state_index": 143,
+        "resumed_from_checkpoint": false,
+        "state_count": 48,
+        "timings_ms": {
+          "batch_total_ms": 1900.103817,
+          "consistency_ms": 24.395761,
+          "ontology_load_ms": 23.654846,
+          "oracle_query_max_ms": 0.328792,
+          "oracle_query_median_ms": 0.191482,
+          "oracle_query_min_ms": 0.127274,
+          "oracle_scan_ms": 9.718008,
+          "oracle_warmup_types_ms": 1819.836616,
+          "reasoner_init_ms": 6.733973,
+          "static_axiom_add_ms": 14.680731,
+          "static_axiom_build_ms": 1.050138
+        }
+      },
+      {
+        "axioms_added": 449,
+        "batch_index": 4,
+        "consistent": true,
+        "first_state_index": 144,
+        "last_state_index": 191,
+        "resumed_from_checkpoint": false,
+        "state_count": 48,
+        "timings_ms": {
+          "batch_total_ms": 1073.512485,
+          "consistency_ms": 14.049623,
+          "ontology_load_ms": 14.814743,
+          "oracle_query_max_ms": 0.296403,
+          "oracle_query_median_ms": 0.19387,
+          "oracle_query_min_ms": 0.126215,
+          "oracle_scan_ms": 9.497694,
+          "oracle_warmup_types_ms": 1015.855226,
+          "reasoner_init_ms": 4.576867,
+          "static_axiom_add_ms": 13.781416,
+          "static_axiom_build_ms": 0.910156
+        }
+      },
+      {
+        "axioms_added": 449,
+        "batch_index": 5,
+        "consistent": true,
+        "first_state_index": 192,
+        "last_state_index": 239,
+        "resumed_from_checkpoint": false,
+        "state_count": 48,
+        "timings_ms": {
+          "batch_total_ms": 1150.398891,
+          "consistency_ms": 21.510973,
+          "ontology_load_ms": 11.906742,
+          "oracle_query_max_ms": 0.421355,
+          "oracle_query_median_ms": 0.309196,
+          "oracle_query_min_ms": 0.221727,
+          "oracle_scan_ms": 15.669277,
+          "oracle_warmup_types_ms": 1072.945621,
+          "reasoner_init_ms": 7.490615,
+          "static_axiom_add_ms": 19.297152,
+          "static_axiom_build_ms": 1.535165
+        }
+      },
+      {
+        "axioms_added": 449,
+        "batch_index": 6,
+        "consistent": true,
+        "first_state_index": 240,
+        "last_state_index": 287,
+        "resumed_from_checkpoint": false,
+        "state_count": 48,
+        "timings_ms": {
+          "batch_total_ms": 1027.122177,
+          "consistency_ms": 13.092645,
+          "ontology_load_ms": 16.736085,
+          "oracle_query_max_ms": 0.227583,
+          "oracle_query_median_ms": 0.183206,
+          "oracle_query_min_ms": 0.128073,
+          "oracle_scan_ms": 8.875816,
+          "oracle_warmup_types_ms": 960.463325,
+          "reasoner_init_ms": 5.864893,
+          "static_axiom_add_ms": 20.445718,
+          "static_axiom_build_ms": 1.612242
+        }
+      },
+      {
+        "axioms_added": 449,
+        "batch_index": 7,
+        "consistent": true,
+        "first_state_index": 288,
+        "last_state_index": 335,
+        "resumed_from_checkpoint": false,
+        "state_count": 48,
+        "timings_ms": {
+          "batch_total_ms": 256.197952,
+          "consistency_ms": 2.489309,
+          "ontology_load_ms": 10.20376,
+          "oracle_query_max_ms": 0.370167,
+          "oracle_query_median_ms": 0.186058,
+          "oracle_query_min_ms": 0.09556,
+          "oracle_scan_ms": 9.439948,
+          "oracle_warmup_types_ms": 214.938745,
+          "reasoner_init_ms": 3.87185,
+          "static_axiom_add_ms": 14.208099,
+          "static_axiom_build_ms": 1.01914
+        }
+      },
+      {
+        "axioms_added": 449,
+        "batch_index": 8,
+        "consistent": true,
+        "first_state_index": 336,
+        "last_state_index": 383,
+        "resumed_from_checkpoint": false,
+        "state_count": 48,
+        "timings_ms": {
+          "batch_total_ms": 333.790488,
+          "consistency_ms": 13.773013,
+          "ontology_load_ms": 13.052587,
+          "oracle_query_max_ms": 0.278124,
+          "oracle_query_median_ms": 0.190084,
+          "oracle_query_min_ms": 0.12364,
+          "oracle_scan_ms": 9.175416,
+          "oracle_warmup_types_ms": 231.156468,
+          "reasoner_init_ms": 4.772521,
+          "static_axiom_add_ms": 41.498378,
+          "static_axiom_build_ms": 20.324053
+        }
+      },
+      {
+        "axioms_added": 449,
+        "batch_index": 9,
+        "consistent": true,
+        "first_state_index": 384,
+        "last_state_index": 431,
+        "resumed_from_checkpoint": false,
+        "state_count": 48,
+        "timings_ms": {
+          "batch_total_ms": 5757.680618,
+          "consistency_ms": 51.334984,
+          "ontology_load_ms": 8.720595,
+          "oracle_query_max_ms": 0.331585,
+          "oracle_query_median_ms": 0.255555,
+          "oracle_query_min_ms": 0.183672,
+          "oracle_scan_ms": 12.351257,
+          "oracle_warmup_types_ms": 5664.131134,
+          "reasoner_init_ms": 3.851406,
+          "static_axiom_add_ms": 16.195502,
+          "static_axiom_build_ms": 1.065311
+        }
+      },
+      {
+        "axioms_added": 449,
+        "batch_index": 10,
+        "consistent": true,
+        "first_state_index": 432,
+        "last_state_index": 479,
+        "resumed_from_checkpoint": false,
+        "state_count": 48,
+        "timings_ms": {
+          "batch_total_ms": 460.394766,
+          "consistency_ms": 19.256102,
+          "ontology_load_ms": 9.567806,
+          "oracle_query_max_ms": 0.401697,
+          "oracle_query_median_ms": 0.284558,
+          "oracle_query_min_ms": 0.224638,
+          "oracle_scan_ms": 14.588383,
+          "oracle_warmup_types_ms": 392.568847,
+          "reasoner_init_ms": 5.475042,
+          "static_axiom_add_ms": 17.702312,
+          "static_axiom_build_ms": 1.203204
+        }
+      },
+      {
+        "axioms_added": 449,
+        "batch_index": 11,
+        "consistent": true,
+        "first_state_index": 480,
+        "last_state_index": 527,
+        "resumed_from_checkpoint": false,
+        "state_count": 48,
+        "timings_ms": {
+          "batch_total_ms": 4385.876286,
+          "consistency_ms": 57.823815,
+          "ontology_load_ms": 12.063609,
+          "oracle_query_max_ms": 0.334711,
+          "oracle_query_median_ms": 0.255854,
+          "oracle_query_min_ms": 0.191497,
+          "oracle_scan_ms": 12.701348,
+          "oracle_warmup_types_ms": 4276.67648,
+          "reasoner_init_ms": 4.894352,
+          "static_axiom_add_ms": 20.23087,
+          "static_axiom_build_ms": 1.452275
+        }
+      },
+      {
+        "axioms_added": 449,
+        "batch_index": 12,
+        "consistent": true,
+        "first_state_index": 528,
+        "last_state_index": 575,
+        "resumed_from_checkpoint": false,
+        "state_count": 48,
+        "timings_ms": {
+          "batch_total_ms": 5000.326865,
+          "consistency_ms": 45.866456,
+          "ontology_load_ms": 8.321912,
+          "oracle_query_max_ms": 0.309553,
+          "oracle_query_median_ms": 0.229786,
+          "oracle_query_min_ms": 0.154656,
+          "oracle_scan_ms": 11.499924,
+          "oracle_warmup_types_ms": 4914.241119,
+          "reasoner_init_ms": 3.951396,
+          "static_axiom_add_ms": 15.349264,
+          "static_axiom_build_ms": 1.067686
+        }
+      },
+      {
+        "axioms_added": 449,
+        "batch_index": 13,
+        "consistent": true,
+        "first_state_index": 576,
+        "last_state_index": 623,
+        "resumed_from_checkpoint": false,
+        "state_count": 48,
+        "timings_ms": {
+          "batch_total_ms": 5809.326664,
+          "consistency_ms": 46.811897,
+          "ontology_load_ms": 8.182344,
+          "oracle_query_max_ms": 0.318254,
+          "oracle_query_median_ms": 0.235352,
+          "oracle_query_min_ms": 0.169858,
+          "oracle_scan_ms": 11.714129,
+          "oracle_warmup_types_ms": 5721.781127,
+          "reasoner_init_ms": 3.667473,
+          "static_axiom_add_ms": 15.944198,
+          "static_axiom_build_ms": 1.1983
+        }
+      },
+      {
+        "axioms_added": 449,
+        "batch_index": 14,
+        "consistent": true,
+        "first_state_index": 624,
+        "last_state_index": 671,
+        "resumed_from_checkpoint": false,
+        "state_count": 48,
+        "timings_ms": {
+          "batch_total_ms": 2382.151596,
+          "consistency_ms": 42.378747,
+          "ontology_load_ms": 11.196383,
+          "oracle_query_max_ms": 0.331503,
+          "oracle_query_median_ms": 0.228212,
+          "oracle_query_min_ms": 0.111167,
+          "oracle_scan_ms": 11.539837,
+          "oracle_warmup_types_ms": 2295.040716,
+          "reasoner_init_ms": 3.919858,
+          "static_axiom_add_ms": 16.003698,
+          "static_axiom_build_ms": 2.036461
+        }
+      },
+      {
+        "axioms_added": 449,
+        "batch_index": 15,
+        "consistent": true,
+        "first_state_index": 672,
+        "last_state_index": 719,
+        "resumed_from_checkpoint": false,
+        "state_count": 48,
+        "timings_ms": {
+          "batch_total_ms": 665.125236,
+          "consistency_ms": 19.131317,
+          "ontology_load_ms": 11.376163,
+          "oracle_query_max_ms": 0.380738,
+          "oracle_query_median_ms": 0.252107,
+          "oracle_query_min_ms": 0.15021,
+          "oracle_scan_ms": 12.458274,
+          "oracle_warmup_types_ms": 599.27951,
+          "reasoner_init_ms": 3.981195,
+          "static_axiom_add_ms": 16.725123,
+          "static_axiom_build_ms": 2.105649
+        }
+      },
+      {
+        "axioms_added": 449,
+        "batch_index": 16,
+        "consistent": true,
+        "first_state_index": 720,
+        "last_state_index": 767,
+        "resumed_from_checkpoint": false,
+        "state_count": 48,
+        "timings_ms": {
+          "batch_total_ms": 2245.906687,
+          "consistency_ms": 34.100806,
+          "ontology_load_ms": 23.185636,
+          "oracle_query_max_ms": 0.282236,
+          "oracle_query_median_ms": 0.212795,
+          "oracle_query_min_ms": 0.126489,
+          "oracle_scan_ms": 10.241691,
+          "oracle_warmup_types_ms": 2152.108621,
+          "reasoner_init_ms": 5.676628,
+          "static_axiom_add_ms": 18.578604,
+          "static_axiom_build_ms": 1.978521
+        }
+      },
+      {
+        "axioms_added": 449,
+        "batch_index": 17,
+        "consistent": true,
+        "first_state_index": 768,
+        "last_state_index": 815,
+        "resumed_from_checkpoint": false,
+        "state_count": 48,
+        "timings_ms": {
+          "batch_total_ms": 2925.579294,
+          "consistency_ms": 132.270847,
+          "ontology_load_ms": 8.814294,
+          "oracle_query_max_ms": 0.561049,
+          "oracle_query_median_ms": 0.280043,
+          "oracle_query_min_ms": 0.177973,
+          "oracle_scan_ms": 14.366826,
+          "oracle_warmup_types_ms": 2750.024079,
+          "reasoner_init_ms": 3.737513,
+          "static_axiom_add_ms": 15.16889,
+          "static_axiom_build_ms": 1.164518
+        }
+      },
+      {
+        "axioms_added": 449,
+        "batch_index": 18,
+        "consistent": true,
+        "first_state_index": 816,
+        "last_state_index": 863,
+        "resumed_from_checkpoint": false,
+        "state_count": 48,
+        "timings_ms": {
+          "batch_total_ms": 1212.686042,
+          "consistency_ms": 100.977531,
+          "ontology_load_ms": 8.409103,
+          "oracle_query_max_ms": 0.364254,
+          "oracle_query_median_ms": 0.277796,
+          "oracle_query_min_ms": 0.171779,
+          "oracle_scan_ms": 13.853634,
+          "oracle_warmup_types_ms": 1065.722685,
+          "reasoner_init_ms": 3.717883,
+          "static_axiom_add_ms": 18.615615,
+          "static_axiom_build_ms": 1.360202
+        }
+      },
+      {
+        "axioms_added": 449,
+        "batch_index": 19,
+        "consistent": true,
+        "first_state_index": 864,
+        "last_state_index": 911,
+        "resumed_from_checkpoint": false,
+        "state_count": 48,
+        "timings_ms": {
+          "batch_total_ms": 1794.643488,
+          "consistency_ms": 30.918148,
+          "ontology_load_ms": 9.605193,
+          "oracle_query_max_ms": 0.335013,
+          "oracle_query_median_ms": 0.216165,
+          "oracle_query_min_ms": 0.168732,
+          "oracle_scan_ms": 11.102571,
+          "oracle_warmup_types_ms": 1720.787365,
+          "reasoner_init_ms": 3.495539,
+          "static_axiom_add_ms": 17.454621,
+          "static_axiom_build_ms": 1.248624
+        }
+      },
+      {
+        "axioms_added": 449,
+        "batch_index": 20,
+        "consistent": true,
+        "first_state_index": 912,
+        "last_state_index": 959,
+        "resumed_from_checkpoint": false,
+        "state_count": 48,
+        "timings_ms": {
+          "batch_total_ms": 1898.913831,
+          "consistency_ms": 39.30101,
+          "ontology_load_ms": 10.230193,
+          "oracle_query_max_ms": 0.325719,
+          "oracle_query_median_ms": 0.255633,
+          "oracle_query_min_ms": 0.180021,
+          "oracle_scan_ms": 12.277567,
+          "oracle_warmup_types_ms": 1814.390654,
+          "reasoner_init_ms": 4.166675,
+          "static_axiom_add_ms": 16.851587,
+          "static_axiom_build_ms": 1.664714
+        }
+      },
+      {
+        "axioms_added": 161,
+        "batch_index": 21,
+        "consistent": true,
+        "first_state_index": 960,
+        "last_state_index": 971,
+        "resumed_from_checkpoint": false,
+        "state_count": 12,
+        "timings_ms": {
+          "batch_total_ms": 286.38468,
+          "consistency_ms": 9.419901,
+          "ontology_load_ms": 8.361359,
+          "oracle_query_max_ms": 0.304245,
+          "oracle_query_median_ms": 0.269668,
+          "oracle_query_min_ms": 0.215188,
+          "oracle_scan_ms": 3.261116,
+          "oracle_warmup_types_ms": 251.857082,
+          "reasoner_init_ms": 4.087801,
+          "static_axiom_add_ms": 8.8986,
+          "static_axiom_build_ms": 0.472805
+        }
+      }
+    ],
+    "consistent": true,
+    "decision_counts": {
+      "DENY": 740,
+      "PERMIT": 12,
+      "UNDETERMINED": 220
+    },
+    "max_batch_axioms_added": 449,
+    "mode": "batched-static",
+    "query_max_ms": 0.561049,
+    "query_median_ms": 0.2284395,
+    "timings_ms": {
+      "batch_count": 21.0,
+      "batch_size": 48.0,
+      "compiler_total_ms": 45448.978313,
+      "oracle_query_max_ms": 0.561049,
+      "oracle_query_median_ms": 0.228483,
+      "oracle_query_min_ms": 0.09556,
+      "sum_batch_total_ms": 45419.35581200001,
+      "sum_consistency_ms": 880.298952,
+      "sum_ontology_load_ms": 1407.0759689999998,
+      "sum_oracle_scan_ms": 239.21076899999997,
+      "sum_oracle_warmup_types_ms": 42269.59118300001,
+      "sum_reasoner_init_ms": 199.84864900000002,
+      "sum_static_axiom_add_ms": 376.21415599999995,
+      "sum_static_axiom_build_ms": 46.402373000000004
+    },
+    "total_axioms_added_across_batches": 9141
+  },
+  "output": "compiled/policy",
+  "result": "PASS",
+  "state_space": {
+    "complete": 96,
+    "partial_owa": 876,
+    "total": 972
+  },
+  "total_program_ms": 45482.014062
+}

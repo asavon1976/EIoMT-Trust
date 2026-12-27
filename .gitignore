@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+generated/
+finite/results/compiler/checkpoints/
+finite/results/compiler/*-compilation_report.json
+finite/results/compiler/*-batch_invariance_report.json
+finite/results/compiled_benchmark/

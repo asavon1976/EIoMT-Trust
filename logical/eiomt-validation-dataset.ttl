@@ -1,0 +1,168 @@
+@prefix eitc: <https://example.org/eiomt-trust/core#> .
+@prefix eite: <https://example.org/eiomt-trust/experimental#> .
+@prefix test: <https://example.org/eiomt-trust/test#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+### Stable entities and medical resource
+
+test:deviceA a eitc:SecurityEntity .
+test:deviceB a eitc:SecurityEntity .
+
+test:image01 a eite:MedicalImagingInformation ;
+    eite:hasSensitivityLevel eite:highSensitivity .
+
+### Secure-session eligibility
+
+test:SESS1 a eitc:SecureSessionEvidence ;
+    eitc:aboutEntity test:deviceA ;
+    eitc:authenticationSuccessful true ;
+    eitc:sessionEstablished true ;
+    eitc:keyEstablishmentSuccessful true ;
+    eitc:mechanismId "D2DAKAP" ;
+    eitc:sessionId "SESS1" ;
+    eitc:generatedAt "2026-08-17T12:00:00Z"^^xsd:dateTime ;
+    eitc:validUntil "2026-08-17T12:30:00Z"^^xsd:dateTime .
+
+### Context snapshots used by ST3–ST6
+
+test:netTrusted a eite:NetworkContext ;
+    eite:networkSecurityCode "TRUSTED_NETWORK" .
+test:netUntrusted a eite:NetworkContext ;
+    eite:networkSecurityCode "UNTRUSTED_NETWORK" .
+test:sameEdge a eite:CommunicationContext ;
+    eite:communicationScopeCode "SAME_EDGE_DOMAIN" .
+test:normalClinical a eite:ClinicalContext ;
+    eite:clinicalSituationCode "NORMAL" .
+test:emergencyClinical a eite:ClinicalContext ;
+    eite:clinicalSituationCode "EMERGENCY" .
+
+test:CTX3 a eitc:ContextSnapshot ;
+    eitc:capturedAt "2026-08-17T12:02:00Z"^^xsd:dateTime ;
+    eite:hasContextElement test:netTrusted, test:sameEdge, test:normalClinical .
+test:CTX4 a eitc:ContextSnapshot ;
+    eitc:capturedAt "2026-08-17T12:03:00Z"^^xsd:dateTime ;
+    eite:hasContextElement test:netUntrusted, test:sameEdge, test:normalClinical .
+test:CTX5 a eitc:ContextSnapshot ;
+    eitc:capturedAt "2026-08-17T12:04:00Z"^^xsd:dateTime ;
+    eite:hasContextElement test:netUntrusted, test:sameEdge, test:emergencyClinical .
+
+### Requests
+
+test:REQ3 a eitc:InteractionRequest ;
+    eitc:requestingEntity test:deviceA ; eitc:targetEntity test:deviceB ;
+    eitc:requestedAction eitc:access ; eitc:requestedResource test:image01 ;
+    eitc:underContext test:CTX3 ;
+    eitc:requestTime "2026-08-17T12:02:00Z"^^xsd:dateTime .
+test:REQ4 a eitc:InteractionRequest ;
+    eitc:requestingEntity test:deviceA ; eitc:targetEntity test:deviceB ;
+    eitc:requestedAction eitc:access ; eitc:requestedResource test:image01 ;
+    eitc:underContext test:CTX4 ;
+    eitc:requestTime "2026-08-17T12:03:00Z"^^xsd:dateTime .
+test:REQ5 a eitc:InteractionRequest ;
+    eitc:requestingEntity test:deviceA ; eitc:targetEntity test:deviceB ;
+    eitc:requestedAction eitc:access ; eitc:requestedResource test:image01 ;
+    eitc:underContext test:CTX5 ;
+    eitc:requestTime "2026-08-17T12:04:00Z"^^xsd:dateTime .
+
+### Evidence and Trust trace
+
+test:EV_POS_1 a eite:InteractionEvidence ;
+    eitc:aboutEntity test:deviceA ; eite:evidenceSource test:deviceB ;
+    eite:relatedRequest test:REQ3 ; eite:hasPolarity eite:positiveEvidence ;
+    eite:criticalEvidence false ;
+    eitc:generatedAt "2026-08-17T12:00:30Z"^^xsd:dateTime .
+test:EV_POS_2 a eite:InteractionEvidence ;
+    eitc:aboutEntity test:deviceA ; eite:evidenceSource test:deviceB ;
+    eite:relatedRequest test:REQ3 ; eite:hasPolarity eite:positiveEvidence ;
+    eite:criticalEvidence false ;
+    eitc:generatedAt "2026-08-17T12:01:00Z"^^xsd:dateTime .
+test:EV_CRIT a eite:AnomalyEvidence ;
+    eitc:aboutEntity test:deviceA ; eite:evidenceSource test:deviceB ;
+    eite:relatedRequest test:REQ5 ; eite:hasPolarity eite:negativeEvidence ;
+    eite:criticalEvidence true ;
+    eitc:generatedAt "2026-08-17T12:05:00Z"^^xsd:dateTime .
+
+test:TA0 a eitc:TrustAssessment ;
+    eitc:evaluatesRequest test:REQ3 ; eitc:hasTrustLevel eitc:undetermined ;
+    eitc:generatedAt "2026-08-17T12:00:20Z"^^xsd:dateTime .
+test:TA1 a eitc:TrustAssessment ;
+    eitc:evaluatesRequest test:REQ3 ; eitc:usesEvidence test:EV_POS_1 ;
+    eitc:hasTrustLevel eitc:conditional ; eitc:previousAssessment test:TA0 ;
+    eitc:generatedAt "2026-08-17T12:00:31Z"^^xsd:dateTime .
+test:TA2 a eitc:TrustAssessment ;
+    eitc:evaluatesRequest test:REQ3 ; eitc:usesEvidence test:EV_POS_2 ;
+    eitc:hasTrustLevel eitc:trusted ; eitc:previousAssessment test:TA1 ;
+    eitc:generatedAt "2026-08-17T12:01:01Z"^^xsd:dateTime .
+test:TA3 a eitc:TrustAssessment ;
+    eitc:evaluatesRequest test:REQ5 ; eitc:usesEvidence test:EV_CRIT ;
+    eitc:hasTrustLevel eitc:untrusted ; eitc:previousAssessment test:TA2 ;
+    eitc:generatedAt "2026-08-17T12:05:01Z"^^xsd:dateTime .
+
+test:initialEvidenceTrigger a eite:ReevaluationTrigger ;
+    eite:triggerCode "NEW_EVIDENCE" .
+test:criticalEvidenceTrigger a eite:ReevaluationTrigger ;
+    eite:triggerCode "CRITICAL_NEGATIVE_EVIDENCE" .
+test:trustIncrease a eite:TrustChangeType .
+test:trustDegradation a eite:TrustChangeType .
+
+test:TU1 a eite:TrustReevaluation ;
+    eitc:previousAssessment test:TA0 ; eite:newAssessment test:TA1 ;
+    eitc:usesEvidence test:EV_POS_1 ; eite:triggeredBy test:initialEvidenceTrigger ;
+    eite:hasTrustChangeType test:trustIncrease ;
+    eitc:generatedAt "2026-08-17T12:00:31Z"^^xsd:dateTime .
+test:TU2 a eite:TrustReevaluation ;
+    eitc:previousAssessment test:TA1 ; eite:newAssessment test:TA2 ;
+    eitc:usesEvidence test:EV_POS_2 ; eite:triggeredBy test:initialEvidenceTrigger ;
+    eite:hasTrustChangeType test:trustIncrease ;
+    eitc:generatedAt "2026-08-17T12:01:01Z"^^xsd:dateTime .
+test:TU3 a eite:TrustReevaluation ;
+    eitc:previousAssessment test:TA2 ; eite:newAssessment test:TA3 ;
+    eitc:usesEvidence test:EV_CRIT ; eite:triggeredBy test:criticalEvidenceTrigger ;
+    eite:hasTrustChangeType test:trustDegradation ;
+    eitc:generatedAt "2026-08-17T12:05:01Z"^^xsd:dateTime .
+
+### Risk assessments
+
+test:RA3 a eitc:RiskAssessment ;
+    eitc:evaluatesRequest test:REQ3 ; eitc:hasRiskLevel eitc:mediumRisk ;
+    eitc:generatedAt "2026-08-17T12:02:01Z"^^xsd:dateTime .
+test:RA4 a eitc:RiskAssessment ;
+    eitc:evaluatesRequest test:REQ4 ; eitc:hasRiskLevel eitc:highRisk ;
+    eitc:generatedAt "2026-08-17T12:03:01Z"^^xsd:dateTime .
+test:RA5 a eitc:RiskAssessment ;
+    eitc:evaluatesRequest test:REQ5 ; eitc:hasRiskLevel eitc:highRisk ;
+    eitc:generatedAt "2026-08-17T12:04:01Z"^^xsd:dateTime .
+
+### Policies, restrictions and decisions
+
+test:NormalPolicy a eitc:SecurityPolicy ;
+    eitc:requiresSecureSession true ; eitc:priority 10 .
+test:EmergencyPolicy a eitc:SecurityPolicy ;
+    eitc:requiresSecureSession true ; eitc:priority 100 .
+test:READ_ONLY a eite:AuthorizationConstraint ;
+    eite:hasConstraintType eite:readOnly .
+test:NO_FORWARD a eite:AuthorizationConstraint ;
+    eite:hasConstraintType eite:noForward .
+
+test:AD3 a eitc:AuthorizationDecision ;
+    eitc:respondsTo test:REQ3 ; eitc:hasDecisionType eitc:permitWithRestrictions ;
+    eitc:basedOnTrustAssessment test:TA2 ; eitc:basedOnRiskAssessment test:RA3 ;
+    eitc:appliesPolicy test:NormalPolicy ;
+    eite:hasConstraint test:READ_ONLY, test:NO_FORWARD ;
+    eitc:generatedAt "2026-08-17T12:02:02Z"^^xsd:dateTime .
+test:AD4 a eitc:AuthorizationDecision ;
+    eitc:respondsTo test:REQ4 ; eitc:hasDecisionType eitc:deny ;
+    eitc:basedOnTrustAssessment test:TA2 ; eitc:basedOnRiskAssessment test:RA4 ;
+    eitc:appliesPolicy test:NormalPolicy ;
+    eitc:generatedAt "2026-08-17T12:03:02Z"^^xsd:dateTime .
+test:AD5 a eitc:AuthorizationDecision ;
+    eitc:respondsTo test:REQ5 ; eitc:hasDecisionType eitc:permitWithRestrictions ;
+    eitc:basedOnTrustAssessment test:TA2 ; eitc:basedOnRiskAssessment test:RA5 ;
+    eitc:appliesPolicy test:EmergencyPolicy ;
+    eite:hasConstraint test:READ_ONLY, test:NO_FORWARD ;
+    eitc:generatedAt "2026-08-17T12:04:02Z"^^xsd:dateTime .
+test:AD6 a eitc:AuthorizationDecision ;
+    eitc:respondsTo test:REQ5 ; eitc:hasDecisionType eitc:deny ;
+    eitc:basedOnTrustAssessment test:TA3 ; eitc:basedOnRiskAssessment test:RA5 ;
+    eitc:appliesPolicy test:EmergencyPolicy ;
+    eitc:generatedAt "2026-08-17T12:05:02Z"^^xsd:dateTime .

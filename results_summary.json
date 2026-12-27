@@ -1,0 +1,31 @@
+{
+  "status": "Reported results",
+  "RQ3": {
+    "gate1": "103/103 PASS",
+    "gate2": "972/972 PASS",
+    "DER": "100%",
+    "policy_table_bytes": 972,
+    "policy_table_sha256": "aecc973e8b35fff33bba55ac789d0fdb014d3179151aabfcb44f480b2095a873",
+    "gate3_triple_agreement": "24/24 PASS"
+  },
+  "RQ4": {
+    "experimental_units": 40,
+    "replicas_per_profile": 10,
+    "profiles": [
+      "P2",
+      "P3-A",
+      "P3-B",
+      "P3-C"
+    ],
+    "mean_throughput_dps": {
+      "P2": 101087,
+      "P3-A": 101174,
+      "P3-B": 50597,
+      "P3-C": 25117
+    },
+    "memory_rss_mib": "~23-24",
+    "P3-B_throttled_periods": "2306/2306",
+    "P3-C_throttled_periods": "4638/4638",
+    "thermal_throttling": "0x0 during accepted windows"
+  }
+}

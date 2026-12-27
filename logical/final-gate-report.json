@@ -1,0 +1,110 @@
+{
+  "package": "EIoMT-Trust-Reproducibility-Package",
+  "status": "PASS",
+  "checks": {
+    "manifest_integrity": true,
+    "semantic_gate": true,
+    "compiled_gate": true,
+    "semantic_compiled_equivalence": true,
+    "authorization_soundness": true,
+    "fail_safe_negative_controls": true
+  },
+  "assertions": {
+    "semantic": 130,
+    "compiled": 103,
+    "total": 233
+  },
+  "semantic_report": {
+    "status": "PASS",
+    "total_assertions": 130,
+    "passed": 130,
+    "failed": 0,
+    "suites": [
+      {
+        "name": "TrustOracle",
+        "passed": 13,
+        "failed": 0,
+        "failures": [],
+        "total": 13
+      },
+      {
+        "name": "RiskOracle",
+        "passed": 13,
+        "failed": 0,
+        "failures": [],
+        "total": 13
+      },
+      {
+        "name": "AuthorizationOracle",
+        "passed": 35,
+        "failed": 0,
+        "failures": [],
+        "total": 35
+      },
+      {
+        "name": "IntegratedScenarioTrace",
+        "passed": 67,
+        "failed": 0,
+        "failures": [],
+        "total": 67
+      },
+      {
+        "name": "RDF_SHACL",
+        "passed": 2,
+        "failed": 0,
+        "failures": [],
+        "total": 2
+      }
+    ]
+  },
+  "compiled_report": {
+    "profile": "EIoMT-Trust-P1",
+    "status": "PASS",
+    "total_assertions": 103,
+    "passed": 103,
+    "failed": 0,
+    "properties": {
+      "semantic_compiled_equivalence": true,
+      "authorization_soundness": true,
+      "fail_safe_negative_controls": true
+    },
+    "suites": [
+      {
+        "name": "P1Structure",
+        "passed": 5,
+        "failed": 0,
+        "failures": [],
+        "total": 5
+      },
+      {
+        "name": "TrustEquivalence",
+        "passed": 12,
+        "failed": 0,
+        "failures": [],
+        "total": 12
+      },
+      {
+        "name": "RiskEquivalence",
+        "passed": 12,
+        "failed": 0,
+        "failures": [],
+        "total": 12
+      },
+      {
+        "name": "AuthorizationEquivalenceAndSoundness",
+        "passed": 64,
+        "failed": 0,
+        "failures": [],
+        "total": 64
+      },
+      {
+        "name": "FailSafeNegativeControls",
+        "passed": 10,
+        "failed": 0,
+        "failures": [],
+        "total": 10
+      }
+    ]
+  },
+  "integrity_note": "Recorded gate outcome. The distributed file hashes are listed separately in reproducibility-manifest.json and SHA256SUMS."
+}

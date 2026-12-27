@@ -1,0 +1,14 @@
+{
+  "complete_equivalence": {
+    "expected": 96,
+    "passed": 96
+  },
+  "equivalent_states": 972,
+  "mismatches": [],
+  "partial_owa_equivalence": {
+    "expected": 876,
+    "passed": 876
+  },
+  "result": "PASS",
+  "total_states": 972
+}

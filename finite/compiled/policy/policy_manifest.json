@@ -1,0 +1,115 @@
+{
+  "artifact_schema_version": 1,
+  "artifacts": {
+    "oracle_decisions.csv": {
+      "bytes": 218538,
+      "sha256": "d4bc1d8088ae4057de9570e111f98f2cbf8360af9654e8f7a58fc0888c22dd56"
+    },
+    "policy_table.bin": {
+      "bytes": 972,
+      "sha256": "aecc973e8b35fff33bba55ac789d0fdb014d3179151aabfcb44f480b2095a873"
+    },
+    "policy_table.csv": {
+      "bytes": 62663,
+      "sha256": "c88c955711b7ab4adb4d525cda5b50df767aae4eafcbd64ac722b52091d2f840"
+    },
+    "standalone_evaluator.py": {
+      "bytes": 1362,
+      "sha256": "eaa7671e27664f56cf1662ed63a15f569864e04ce5d15264c650903e6ceeae3e"
+    }
+  },
+  "compiler": "EIoMT-Trust Semantic Policy Compiler",
+  "compiler_version": "publication",
+  "complete_decision_counts": {
+    "DENY": 89,
+    "PERMIT": 7
+  },
+  "decision_counts": {
+    "DENY": 740,
+    "PERMIT": 12,
+    "UNDETERMINED": 220
+  },
+  "decision_encoding": {
+    "DENY": 2,
+    "PERMIT": 1,
+    "SEMANTIC_ERROR": 3,
+    "UNDETERMINED": 0
+  },
+  "label": "COMPILATION",
+  "partial_decision_counts": {
+    "DENY": 651,
+    "PERMIT": 5,
+    "UNDETERMINED": 220
+  },
+  "source_semantics": {
+    "derivation_mode": "batched static ABox; every batch populated before reasoner construction; no per-state online mutation",
+    "ontology_path": "ontology/eiomt-trust.owl",
+    "ontology_sha256": "38be902b2ad7250f339acc4e08418d1b29cd2a4a62534bea35152387b0e1483b",
+    "oracle_reasoner": "Openllet via OWLAPY/OWLAPI"
+  },
+  "state_space": {
+    "complete_states": 96,
+    "dimensions": [
+      {
+        "name": "authentication",
+        "values": [
+          "UNKNOWN",
+          "FALSE",
+          "TRUE"
+        ]
+      },
+      {
+        "name": "role",
+        "values": [
+          "UNKNOWN",
+          "AUTHORIZED",
+          "UNAUTHORIZED"
+        ]
+      },
+      {
+        "name": "location",
+        "values": [
+          "UNKNOWN",
+          "AUTHORIZED",
+          "UNAUTHORIZED"
+        ]
+      },
+      {
+        "name": "context",
+        "values": [
+          "UNKNOWN",
+          "NORMAL",
+          "EMERGENCY"
+        ]
+      },
+      {
+        "name": "resource",
+        "values": [
+          "UNKNOWN",
+          "STANDARD",
+          "CRITICAL"
+        ]
+      },
+      {
+        "name": "trust",
+        "values": [
+          "UNKNOWN",
+          "LOW",
+          "MEDIUM",
+          "HIGH"
+        ]
+      }
+    ],
+    "partial_states": 876,
+    "radices": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      4
+    ],
+    "total_states": 972,
+    "unknown_semantics": "UNKNOWN is represented in the OWL oracle as missing data values for authentication/trust or a parent-only semantic individual for role/location/context/resource; decisions are derived by OWL, not guessed."
+  }
+}

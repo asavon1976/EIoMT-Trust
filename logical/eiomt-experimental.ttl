@@ -1,0 +1,91 @@
+@prefix eitc: <https://example.org/eiomt-trust/core#> .
+@prefix eite: <https://example.org/eiomt-trust/experimental#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/eiomt-trust/experimental> a owl:Ontology ;
+    owl:imports <eiomt-core.ttl> ;
+    rdfs:label "EIoMT-Trust ME-SP Experimental Ontology"@en ;
+    owl:versionInfo "Publication release" .
+
+### M1 — Minimal evidence
+
+eite:EvidencePolarity a owl:Class .
+eite:InteractionEvidence a owl:Class ; rdfs:subClassOf eitc:SecurityEvidence .
+eite:DeviceSecurityEvidence a owl:Class ; rdfs:subClassOf eitc:SecurityEvidence .
+eite:AnomalyEvidence a owl:Class ; rdfs:subClassOf eitc:SecurityEvidence .
+
+eite:evidenceSource a owl:ObjectProperty ; rdfs:range eitc:SecurityEntity .
+eite:relatedRequest a owl:ObjectProperty ; rdfs:range eitc:InteractionRequest .
+eite:hasPolarity a owl:ObjectProperty ; rdfs:range eite:EvidencePolarity .
+eite:criticalEvidence a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+eite:positiveEvidence a eite:EvidencePolarity .
+eite:negativeEvidence a eite:EvidencePolarity .
+
+### M2 — Minimal contextual model
+
+eite:ContextElement a owl:Class .
+eite:NetworkContext a owl:Class ; rdfs:subClassOf eite:ContextElement .
+eite:CommunicationContext a owl:Class ; rdfs:subClassOf eite:ContextElement .
+eite:ClinicalContext a owl:Class ; rdfs:subClassOf eite:ContextElement .
+
+eite:hasContextElement a owl:ObjectProperty ;
+    rdfs:domain eitc:ContextSnapshot ; rdfs:range eite:ContextElement .
+eite:contextSource a owl:ObjectProperty ; rdfs:range eitc:SecurityEntity .
+eite:networkSecurityCode a owl:DatatypeProperty ; rdfs:range xsd:string .
+eite:communicationScopeCode a owl:DatatypeProperty ; rdfs:range xsd:string .
+eite:clinicalSituationCode a owl:DatatypeProperty ; rdfs:range xsd:string .
+
+### M3 — Dynamic trust
+
+eite:TrustUpdate a owl:Class .
+eite:ReevaluationTrigger a owl:Class .
+eite:TrustChangeType a owl:Class .
+eite:TrustReevaluation a owl:Class ; rdfs:subClassOf eite:TrustUpdate .
+
+eite:newAssessment a owl:ObjectProperty ; rdfs:range eitc:TrustAssessment .
+eite:triggeredBy a owl:ObjectProperty ; rdfs:range eite:ReevaluationTrigger .
+eite:hasTrustChangeType a owl:ObjectProperty ; rdfs:range eite:TrustChangeType .
+eite:triggerCode a owl:DatatypeProperty ; rdfs:range xsd:string .
+
+### M5 — Adaptive authorization
+
+eite:AuthorizationConstraint a owl:Class .
+eite:ConstraintType a owl:Class .
+eite:SecurityObligation a owl:Class .
+eite:ObligationType a owl:Class .
+eite:VerificationRequirement a owl:Class ;
+    rdfs:subClassOf eite:SecurityObligation .
+
+eite:hasConstraint a owl:ObjectProperty ;
+    rdfs:domain eitc:AuthorizationDecision ; rdfs:range eite:AuthorizationConstraint .
+eite:hasConstraintType a owl:ObjectProperty ;
+    rdfs:domain eite:AuthorizationConstraint ; rdfs:range eite:ConstraintType .
+eite:hasObligation a owl:ObjectProperty ;
+    rdfs:domain eitc:AuthorizationDecision ; rdfs:range eite:SecurityObligation .
+eite:hasObligationType a owl:ObjectProperty ;
+    rdfs:domain eite:SecurityObligation ; rdfs:range eite:ObligationType .
+eite:parameterValue a owl:DatatypeProperty ; rdfs:range xsd:string .
+eite:mustBeSatisfiedBeforeExecution a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+eite:verificationRequirementCode a owl:DatatypeProperty ; rdfs:range xsd:string .
+
+eite:readOnly a eite:ConstraintType .
+eite:noForward a eite:ConstraintType .
+eite:shortSession a eite:ConstraintType .
+eite:auditRequired a eite:ObligationType .
+eite:additionalVerification a eite:ObligationType .
+
+### M6 — Medical information
+
+eite:MedicalInformation a owl:Class ; rdfs:subClassOf eitc:Resource .
+eite:MedicalImagingInformation a owl:Class ; rdfs:subClassOf eite:MedicalInformation .
+eite:ClinicalObservationData a owl:Class ; rdfs:subClassOf eite:MedicalInformation .
+eite:ResourceSensitivityLevel a owl:Class .
+eite:hasSensitivityLevel a owl:ObjectProperty ;
+    rdfs:domain eite:MedicalInformation ; rdfs:range eite:ResourceSensitivityLevel .
+
+eite:undeterminedSensitivity a eite:ResourceSensitivityLevel .
+eite:moderateSensitivity a eite:ResourceSensitivityLevel .
+eite:highSensitivity a eite:ResourceSensitivityLevel .
+eite:veryHighSensitivity a eite:ResourceSensitivityLevel .
